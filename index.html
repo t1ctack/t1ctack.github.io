@@ -1,54 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portifólio T1ctack</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,700;0,900;1,300;1,700;1,900&display=swap" rel="stylesheet">
-    <!--Dev Incon Fonts-->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
-    <!--Css do Projeto-->    
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luis Felipe | Engenharia de Software</title>
+<meta name="description" content="Portfólio interativo de Luis Felipe, estagiário em Engenharia de Software na B3. Entre no loft e abra os projetos.">
+<meta name="theme-color" content="#0a0c10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Luis Felipe | Engenharia de Software">
+<meta property="og:description" content="Portfólio interativo em 3D. Entre no loft e abra os projetos.">
+<meta property="og:image" content="https://t1ctack.github.io/assets/previa.jpg">
+<meta property="og:url" content="https://t1ctack.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three.module.min.js">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="curriculo.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Luis Felipe","alternateName":"t1ctack","jobTitle":"Estagiário em Engenharia de Software","worksFor":{"@type":"Organization","name":"B3"},"url":"https://t1ctack.github.io/","sameAs":["https://github.com/t1ctack","https://www.linkedin.com/in/luisfelipe2007"]}</script>
 </head>
 <body>
-   <main id="container">
-    <aside id="bio-container">
-        <h2>T1ctack</h2>
-        <img id="bio-img" src="img/WhatsApp Image 2024-01-05 at 13.06.18.jpeg" alt="Luis Felipe (T1ctack)">
-        <p>Olá, Meu nome é Luis Felipe, com o apelido de T1ctack e estou aprendendo programação pare <span class="highlight">me tornar um Desenvolvedor FullStack</span>.</p>
-        <p id="welcome-text">Seja bem-vindo(a)!</p>
-        <ul id="social-container">
-            <li><a href="https://www.instagram.com/t1ctack/" target="_blank"><ion-icon name="logo-instagram"></ion-icon></a></li>
-        </ul>
-        <div id="email-container">
-            <ion-icon name="mail-outline"></ion-icon><a href="mailto:titkgacha28@gmail.com">titkgacha28@gmail.com</a>
-        </div>
-    </aside>
-    <section id="about-container">
-        <h1 id="name">Luis Felipe</h1>
-        <p id="title"><span class="highlight">Aprendiz FullStack</span></p>
-        <p class="description">Estou estudando para ser um <span class="highlight">Desenvolvedor FullStack</span>. Conheço um pouco de <span class="highlight">HTML</span>, <span class="highlight">CSS</span>, <span class="highlight">JavaScript</span>, <span class="highlight">Python</span>, <span class="highlight">Git</span> e <span class="highlight">GitHub</span>. Estou animado para aprender mais e contribuir na área de <span class="highlight">programação</span>.</p>
-        <p class="description">Ainda não trabalhei <span class="highlight">profissionalmente</span>, mas já fiz alguns projetos por <span class="highlight">conta própria</span>. Tenho <span class="highlight">certificados</span> em tudo o que mencionei acima. Estou disposto a aprender mais e <span class="highlight">adquirir novas habilidades</span>, <span class="highlight">inclusive no ambiente de trabalho</span>.</p>
-        <a href="https://github.com/t1ctack" target="_blank" id="btn-projects"><ion-icon name="share-social-outline"></ion-icon><span>Ver Projetos</span></a>
-        <h2 id="skills-section-title">Meus conhecimentos</h2>
-        <p class="description">Essas são as tecnologias que estudo:</p>
-        <div id="skills-container">
-            <div class="skills-box">
-                <p class="skills-title">Front-end</p>
-                <i class="devicon-html5-plain colored"></i>
-                <i class="devicon-css3-plain colored"></i>
-                <i class="devicon-javascript-plain colored"></i>
-            </div>
-            <div class="skills-box">
-                <p class="skills-title">Back-end</p>
-                <i class="devicon-python-plain colored"></i>
-            </div>
-        </div>
-    </section>
-   </main>
-    <!--Ion Icons-->
-    <script type ="module"src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
-    <script nomodule src="https://unpkg .com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script> 
+<canvas id="cena" tabindex="0" aria-label="Loft em 3D com os projetos de Luis Felipe"></canvas>
+<div id="marcas" aria-hidden="true"></div>
+
+<header id="topo">
+  <div class="quem"><h1>Luis Felipe</h1><p data-ui="cargo">Estagiário em Engenharia de Software na B3</p></div>
+  <div class="acoes">
+    <div class="leds" role="group" id="leds"></div>
+    <button id="lampada" class="bt" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l3 9H5z"/><path d="M12 12v8M8 21h8"/></svg><span data-ui="luz">Luminária</span></button>
+    <button id="idioma" class="bt" lang="en">EN</button>
+    <button id="rapido" class="bt cheio" data-ui="rapido">Versão rápida</button>
+  </div>
+</header>
+
+<div id="legenda" role="status" aria-live="polite"></div>
+<button id="voltar" class="bt" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span data-ui="voltar">Voltar</span></button>
+
+<nav id="doca">
+  <p id="dica" data-ui="dica">Arraste para girar. Clique nos objetos.</p>
+  <div class="itens">
+    <button data-abre="pc" data-ui="portfolio">Portfólio</button>
+    <button data-abre="quadro_curriculo" data-ui="curriculo">Currículo</button>
+    <button data-abre="ovelha">Bereanos</button>
+    <button data-abre="porco">GranInhA</button>
+    <button data-abre="tv">Ben's Game</button>
+    <button data-abre="robo" data-ui="ia">IA</button>
+    <button data-abre="notebook" data-ui="contato">Contato</button>
+  </div>
+</nav>
+
+<div id="veu" hidden></div>
+<section id="painel" role="dialog" aria-modal="true" aria-labelledby="painel-titulo" hidden></section>
+
+<div id="carga"><div><strong>Luis Felipe</strong><span data-ui="carregando">Acendendo as luzes</span><i><b></b></i></div></div>
+
+<noscript><main class="semjs"><h2>Luis Felipe</h2><p>Estagiário em Engenharia de Software na B3. Projetos: Bereanos, GranInhA e Ben's Game.</p><p><a href="https://github.com/t1ctack">GitHub</a>, <a href="https://www.linkedin.com/in/luisfelipe2007">LinkedIn</a>, <a href="mailto:luisfelipetrabalho8@gmail.com">E-mail</a>, <a href="curriculo/Luis-Felipe-Rodrigues-de-Souza-Curriculo.pdf">Currículo em PDF</a></p></main></noscript>
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currículo de Luis Felipe Rodrigues de Souza</title>
+<meta name="description" content="Currículo de Luis Felipe Rodrigues de Souza, desenvolvedor de software com .NET, C#, Angular e SQL.">
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="curriculo.css">
+<style>
+@font-face { font-family: 'Archivo CV'; src: url(fontes/archivo-400.woff2) format('woff2'); font-weight: 400 500; }
+@font-face { font-family: 'Archivo CV'; src: url(fontes/archivo-600.woff2) format('woff2'); font-weight: 550 700; }
+@font-face { font-family: 'Archivo CV'; src: url(fontes/archivo-800.woff2) format('woff2'); font-weight: 750 900; }
+.cv { font-family: 'Archivo CV', Arial, sans-serif; }
+body { margin: 0; background: #e9e3d8; }
+main { max-width: 210mm; margin: 24px auto; padding: 13mm 15mm; background: #fff; box-sizing: border-box; }
+@page { size: A4; margin: 12mm 15mm 10mm; }
+@media print { body { background: #fff; } main { margin: 0; padding: 0; max-width: none; } }
+@media (max-width: 640px) { main { margin: 0; padding: 22px 18px; } .cv-l { flex-wrap: wrap; gap: 0 12px !important; } }
+</style>
+</head>
+<body>
+<main></main>
+<script type="module">
+import { htmlCurriculo, CV } from './js/curriculo.js';
+const l = new URLSearchParams(location.search).get('l') === 'en' ? 'en' : 'pt';
+document.documentElement.lang = l === 'en' ? 'en' : 'pt-BR'; document.title = `${CV[l].ui.titulo}: ${CV[l].nome}`; document.querySelector('main').innerHTML = htmlCurriculo(l);
+document.fonts.ready.then(() => { document.documentElement.dataset.pronto = '1'; });
+</script>
+</body>
+</html>

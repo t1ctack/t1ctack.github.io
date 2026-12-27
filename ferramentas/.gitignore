@@ -1,0 +1,5 @@
+assado/
+*.blend
+*.blend1
+p_*.png
+__pycache__/
