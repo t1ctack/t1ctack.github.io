@@ -10,3 +10,4 @@ Portfólio 3D do Luis Felipe (t1ctack). HTML, CSS e JavaScript puros, sem compil
 - Imagens têm uma versão leve para celular com final `-p`. Trocou uma, troque a outra.
 - Para conferir sem animação: abra `/?foto` e rode `__cena.foto(3, 'pc')` no console.
 - Teste sempre em 390x844, 844x390 e 1440x810.
+- Trilha: `ferramentas/musica.py` gera `assets/trilha.mp3`. Mudou a duração? Atualize `LACO` em `js/som.js`. A música nunca toca antes de um toque na sala e respeita quem silenciou.

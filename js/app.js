@@ -1,5 +1,6 @@
 import { UI, PORTFOLIO, PROJETOS, OUTROS, STACK, IA, CHAT, JOGO, LINKS } from './conteudo.js';
 import { CV, PDF, htmlCurriculo, nomeHab } from './curriculo.js';
+import { som } from './som.js';
 import { criaCena, LEDS, MARCAS } from './cena.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -9,7 +10,11 @@ const parado = matchMedia('(prefers-reduced-motion: reduce)').matches, toque = m
 let lang = guarda.le('idioma') || (/^pt/i.test(navigator.language) ? 'pt' : 'en'), cena = null, aberto = null, limpa = null, volta = null, secao = 'sobre';
 const X = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const fora = 'target="_blank" rel="noopener"';
-const fechar = () => `<button class="fecha" data-fecha aria-label="${UI[lang].fechar}">${X}</button>`;
+const NOTA = '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>';
+const icoSom = on => `<svg viewBox="0 0 24 24" aria-hidden="true">${NOTA}${on ? '' : '<path d="M3 3l18 18"/>'}</svg>`;
+const btSom = () => `<button class="fecha" data-som aria-pressed="${som.ligado}" aria-label="${UI[lang][som.ligado ? 'tiraSom' : 'ligaSom']}">${icoSom(som.ligado)}</button>`;
+const pintaSom = () => $$('[data-som]').forEach(b => { b.setAttribute('aria-pressed', som.ligado); b.setAttribute('aria-label', UI[lang][som.ligado ? 'tiraSom' : 'ligaSom']); b.title = b.getAttribute('aria-label'); b.innerHTML = icoSom(som.ligado) + (b.id === 'som' ? `<span>${UI[lang].som}</span>` : ''); });
+const fechar = () => btSom() + `<button class="fecha" data-fecha aria-label="${UI[lang].fechar}">${X}</button>`;
 const nomeTec = { en: { 'HTML e CSS': 'HTML and CSS' } }, tec = l => l.map(t => nomeTec[lang]?.[t] || t).join(', ');
 
 // ---------- painéis ----------
@@ -38,7 +43,7 @@ function vaiSecao(p, k) { secao = k; $$('nav [data-vai]', p).forEach(b => b.data
 function pintaPainel(nome) { const d = PAINEIS[nome], p = $('#painel'); limpa?.(); p.className = d.tipo; p.innerHTML = d.html(); limpa = d.liga?.(p) || null; }
 const endereco = h => { try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch { /* prévia */ } };
 function mostra(nome, objeto) {
-  const p = $('#painel'), d = PAINEIS[nome]; if (!aberto) volta = document.activeElement; aberto = { nome, objeto };
+  som.abaixa(true); const p = $('#painel'), d = PAINEIS[nome]; if (!aberto) volta = document.activeElement; aberto = { nome, objeto };
   p.hidden = false; $('#veu').hidden = d.tipo === 'lado'; pintaPainel(nome); p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; $('#voltar').hidden = true;
   if (d.tipo === 'lado') { const lp = p.offsetWidth; if (lp < innerWidth * .9) cena?.desloca(lp / 2); else cena?.desloca(.6, innerHeight * .34); } else cena?.desloca(0);
   cena?.ativo(d.tipo === 'lado'); if (nome !== 'jogo') $('[data-fecha]', p)?.focus({ preventScroll: true }); if (nome !== 'portfolio') endereco(nome); document.body.classList.add('foco');
@@ -49,6 +54,7 @@ async function abre(id) {
   if (!id || aberto) return; cena?.destaca(null);
   if (id === 'gato') { cena.pula('gato'); return fala(UI[lang].gato[vez++ % 4]); }
   if (id === 'lampada') return alternaLuz();
+  if (id === 'som') { cena.pula('som'); return trocaSom(); }
   document.body.classList.add('foco'); const eu = ++vez0; $('#voltar').hidden = false;
   if (OBJ[id]) { const [n, s] = OBJ[id]; if (s) secao = s; const lado = PAINEIS[n].tipo === 'lado'; if (lado) { cena.pula(id); cena.vaiPara(id); if (!parado) await new Promise(r => setTimeout(r, 420)); } else await cena.vaiPara(id); if (eu === vez0) mostra(n, id); }
   else { await cena.vaiPara(id); if (eu === vez0) fala(UI[lang].legenda[id], 0); }
@@ -56,10 +62,11 @@ async function abre(id) {
 let vez0 = 0;
 function fecha() {
   vez0++; if (aberto) { limpa?.(); limpa = null; $('#painel').hidden = true; $('#painel').innerHTML = ''; $('#veu').hidden = true; aberto = null; }
-  document.body.classList.remove('foco'); $('#voltar').hidden = true; calaFala(); endereco(''); if (cena) { cena.ativo(true); cena.desloca(0); cena.vaiPara(null); } else return mostra('portfolio'); volta?.focus?.({ preventScroll: true });
+  som.abaixa(false); document.body.classList.remove('foco'); $('#voltar').hidden = true; calaFala(); endereco(''); if (cena) { cena.ativo(true); cena.desloca(0); cena.vaiPara(null); } else return mostra('portfolio'); volta?.focus?.({ preventScroll: true });
 }
 let tf; const calaFala = () => { clearTimeout(tf); $('#legenda').classList.remove('viva'); };
 function fala(t, ms = 2600) { const l = $('#legenda'); l.textContent = t; l.classList.add('viva'); clearTimeout(tf); if (ms) tf = setTimeout(calaFala, ms); }
+const trocaSom = v => { guarda.poe('som', (v ?? !som.ligado) ? 'sim' : 'nao'); return som.muda(v); };
 function alternaLuz() { const on = cena.lampada(); $('#lampada').setAttribute('aria-pressed', on); }
 
 // ---------- currículo: escolher uma vaga ou habilidade acende as provas ----------
@@ -100,13 +107,14 @@ function ligaChat(p) {
 
 // ---------- idioma e controles ----------
 function idioma(l) {
-  lang = l; guarda.poe('idioma', l); document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en'; const u = UI[l]; $$('[data-ui]').forEach(e => { e.textContent = u[e.dataset.ui]; }); $('#dica').textContent = toque ? u.dicaToque : u.dica; $('#idioma').textContent = l === 'pt' ? 'EN' : 'PT'; $('#idioma').setAttribute('aria-label', u.idioma); $('#idioma').lang = l === 'pt' ? 'en' : 'pt-BR'; $('#lampada').setAttribute('aria-label', u.luz); $('#leds').setAttribute('aria-label', u.led);
+  lang = l; guarda.poe('idioma', l); document.documentElement.lang = l === 'pt' ? 'pt-BR' : 'en'; const u = UI[l]; $$('[data-ui]').forEach(e => { e.textContent = u[e.dataset.ui]; }); $('#dica').textContent = toque ? u.dicaToque : u.dica; pintaSom(); $('#idioma').textContent = l === 'pt' ? 'EN' : 'PT'; $('#idioma').setAttribute('aria-label', u.idioma); $('#idioma').lang = l === 'pt' ? 'en' : 'pt-BR'; $('#lampada').setAttribute('aria-label', u.luz); $('#leds').setAttribute('aria-label', u.led);
   $$('#marcas span').forEach(s => { $('b', s).textContent = u.rotulos[s.dataset.id]; }); $$('#leds button').forEach((b, i) => b.setAttribute('aria-label', `${u.led} ${i + 1}`)); cena?.idioma(l); if (aberto) { const r = $('.rola')?.scrollTop; pintaPainel(aberto.nome); if (r) $('.rola').scrollTop = r; }
 }
 $('#leds').innerHTML = LEDS.map((c, i) => `<button style="--c:${c}" aria-pressed="${!i}"></button>`).join('');
 const poeLed = i => { $$('#leds button').forEach((b, j) => b.setAttribute('aria-pressed', i === j)); cena?.led(LEDS[i]); guarda.poe('led', i); };
 $$('#leds button').forEach((b, i) => { b.onclick = () => poeLed(i); });
 $('#lampada').onclick = () => cena && alternaLuz(); $('#idioma').onclick = () => idioma(lang === 'pt' ? 'en' : 'pt'); $('#rapido').onclick = () => { secao = 'sobre'; mostra('portfolio', null); };
+document.addEventListener('click', e => { if (e.target.closest('[data-som]')) trocaSom(); }); som.aoMudar(pintaSom);
 $('#voltar').onclick = fecha; $('#veu').onclick = fecha;
 $$('[data-abre]').forEach(b => { b.onclick = () => cena ? abre(b.dataset.abre) : (([n, s]) => { if (s) secao = s; mostra(n); })(OBJ[b.dataset.abre]); b.onpointerenter = () => !toque && cena?.destaca(b.dataset.abre); b.onpointerleave = () => cena?.destaca(null); });
 $('#painel').addEventListener('click', async e => {
@@ -116,6 +124,7 @@ $('#painel').addEventListener('click', async e => {
   else { try { await navigator.clipboard.writeText(LINKS.email); b.textContent = UI[lang].copiado; } catch { b.textContent = LINKS.email; } }
 });
 addEventListener('keydown', e => {
+  if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest?.('input,textarea')) return void trocaSom();
   if (e.key === 'Escape' && document.body.classList.contains('foco')) { if (aberto?.nome === 'jogo' && window.__jogo?.estado === 'jogando') return window.__jogo.pausa(); return fecha(); }
   if (e.key === 'Tab' && aberto) { const f = $$('button,a[href],input,canvas,[tabindex="0"]', $('#painel')).filter(x => x.offsetParent); if (!f.length) return; const a = f[0], z = f.at(-1); if (e.shiftKey && document.activeElement === a) { z.focus(); e.preventDefault(); } else if (!e.shiftKey && document.activeElement === z) { a.focus(); e.preventDefault(); } else if (!$('#painel').contains(document.activeElement)) { a.focus(); e.preventDefault(); } }
 });
@@ -131,7 +140,7 @@ const paraRonda = () => { if (ronda) { clearInterval(ronda); ronda = 0; $$('#mar
 const aoPassar = id => { $$('#marcas span').forEach(s => s.classList.toggle('viva', s.dataset.id === id)); };
 const hash = location.hash.slice(1), direto = { portfolio: 'portfolio', sobre: 'portfolio', experiencia: 'portfolio', projetos: 'portfolio', stack: 'portfolio', contato: 'portfolio', bereanos: 'bereanos', graninha: 'graninha', ia: 'ia', jogo: 'jogo', curriculo: 'curriculo' }[hash];
 try {
-  cena = await criaCena($('#cena'), { movel, parado, aoPassar, aoClicar: id => { paraRonda(); abre(id); }, progresso: p => { $('#carga b').style.transform = `scaleX(${p})`; } });
+  cena = await criaCena($('#cena'), { movel, parado, aoPassar, nivelSom: som.nivel, aoClicar: id => { paraRonda(); abre(id); }, progresso: p => { $('#carga b').style.transform = `scaleX(${p})`; } });
   window.__cena = cena; cena.idioma(lang); const l = +guarda.le('led') || 0; if (LEDS[l]) poeLed(l);
   const ms = $$('#marcas span'); cena.aoQuadro = () => { if (document.body.classList.contains('foco')) return; for (const s of ms) { const [x, y, v] = cena.projeta(s.dataset.id); s.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; s.style.opacity = v ? 1 : 0; } };
   if (!/[?&]foto/.test(location.search)) cena.comeca();
@@ -140,3 +149,6 @@ try {
   console.error(e); $('#carga').classList.add('fim'); $('#topo').hidden = true; cena = null; if (PORTFOLIO.pt.secoes[hash]) secao = hash; mostra(direto || 'portfolio'); const n = document.createElement('p'); n.className = 'nota'; n.textContent = UI[lang].sem3d; $('.pf nav .redes')?.prepend(n);
 }
 document.documentElement.dataset.pronto = '1';
+// O navegador só deixa tocar depois de um toque: a música entra baixinho no primeiro toque na sala.
+// Quem silenciou uma vez não ouve de novo na próxima visita, e quem abre direto o portfólio ou o currículo não é surpreendido.
+if (cena && guarda.le('som') !== 'nao') { const c = $('#cena'); const entra = () => { c.removeEventListener('pointerup', entra); if (!som.ligado && guarda.le('som') !== 'nao') som.muda(true); }; c.addEventListener('pointerup', entra); }
