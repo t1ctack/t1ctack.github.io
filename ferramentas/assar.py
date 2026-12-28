@@ -15,16 +15,16 @@ for o in list(bpy.data.objects):
     if 'fi' not in me.attributes:
         a=me.attributes.new('fi','INT','FACE'); a.data.foreach_set('value',[nid(o['id'])]*len(me.polygons))
         g=me.attributes.new('gl','FLOAT','FACE'); gl=[m.get('gloss',.1) for m in me.materials]; g.data.foreach_set('value',[gl[p.material_index] for p in me.polygons])
-        a=me.attributes.new('dup','INT','FACE'); a.data.foreach_set('value',[int(o.get('duplo',0) or o['id'].startswith('quadro'))]*len(me.polygons))
+        a=me.attributes.new('dup','INT','FACE'); a.data.foreach_set('value',[int(o.get('duplo',0) or (o['id'].startswith('quadro') and o['id']!='quadro_estante') or o.get('kind')=='arte')]*len(me.polygons))
     static[o['atlas']].append(o)
 def cams():
     T=Vector((3.1,2.7,1.1)); r=[]
     for az in range(-82,-9,9):
         for el in (6,16,28,42):
             for d in (8,12): a,e=math.radians(az),math.radians(el); r.append(T+d*Vector((math.cos(e)*math.cos(a),math.cos(e)*math.sin(a),math.sin(e))))
-    for p in ((3.87,3.7,1.3),(3.6,3.9,1.25),(2.8,2.35,1.6),(1.7,4.2,1.9),(4.6,1.9,1.2),(5.0,1.6,1.3),(4.7,.3,1.0),(4.9,.6,.8),(1.5,.7,1.2),(1.6,1.1,1.1),(5.2,4.2,1.1),(4.3,3.9,1.4),(1.6,.8,1.95),(2.08,4.2,1.8),(3.3,.2,1.5)): r.append(Vector(p))
+    for p in ((3.87,3.7,1.3),(3.6,3.9,1.25),(2.8,2.35,1.6),(1.7,4.2,1.9),(4.6,1.9,1.2),(5.0,1.6,1.3),(4.7,.3,1.0),(4.9,.6,.8),(1.5,.7,1.2),(1.6,1.1,1.1),(5.2,4.2,1.1),(4.3,3.9,1.4),(1.6,.8,1.95),(2.08,4.2,1.8),(3.3,.2,1.5),(1.0,2.2,1.4),(1.0,3.6,2.3),(1.0,3.4,.5)): r.append(Vector(p))
     return r
-CAM=cams(); FAT={'base':1.0,'pc':1.7,'notebook':1.7,'ovelha':1.9,'porco':2.2,'robo':2.0,'gato':1.7,'tv':.7,'lampada':1.0}
+CAM=cams(); FAT={'base':1.0,'pc':1.7,'notebook':1.7,'ovelha':1.9,'porco':2.2,'robo':2.0,'gato':1.7,'tv':.7,'lampada':1.0,'quadro_estante':1.6}
 J={}
 for A,objs in static.items():
     bpy.ops.object.select_all(action='DESELECT')

@@ -7,6 +7,7 @@ Portfólio 3D do Luis Felipe (t1ctack). HTML, CSS e JavaScript puros, sem compil
 - Cada linha do currículo tem uma lista de habilidades. Toda habilidade listada precisa ter pelo menos uma linha que a comprove.
 - Só entra fato confirmado pelo Luis. Nada de número, cargo ou tecnologia inventada, e nada confidencial da B3. O telefone não vai para o site.
 - Mudou um móvel ou objeto? É em `ferramentas/cena.py`; siga `ferramentas/LEIAME.md` (inclui checar colisões) e calcule a luz de novo.
+- Estante geek: personagens, mangás e capas são criações próprias, em `ferramentas/estante.py` e `ferramentas/cena.py`. Não entram personagens, logos ou capas de marcas.
 - Imagens têm uma versão leve para celular com final `-p`. Trocou uma, troque a outra.
 - Para conferir sem animação: abra `/?foto` e rode `__cena.foto(3, 'pc')` no console.
 - Teste sempre em 390x844, 844x390 e 1440x810.

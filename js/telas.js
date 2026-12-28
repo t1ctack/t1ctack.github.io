@@ -33,7 +33,7 @@ function linhaCodigo(c, l, x, y, max) { let p = 0, u = 0; const lg = c.measureTe
 export function criaTelas(THREE) {
   let lang = 'pt'; const lista = {};
   const nova = (n, w, h) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; lista[n] = { cv, c: cv.getContext('2d'), tex, ult: -9 }; };
-  nova('tela_main', 1280, 720); nova('tela_esq', 1024, 577); nova('tela_note', 960, 600); nova('tela_tv', 1024, 576);
+  nova('tela_main', 1280, 720); nova('tela_esq', 1024, 577); nova('tela_note', 960, 600); nova('tela_tv', 1024, 576); nova('tela_cel', 330, 700);
   const F = (c, p, s, exp) => { c.font = `${p} ${s}px Archivo, sans-serif`; c.fontStretch = exp ? 'expanded' : 'normal'; };
   const quebra = (c, t, w) => { const o = []; let l = ''; for (const p of t.split(' ')) { if (c.measureText(l + p).width > w) { o.push(l.trim()); l = ''; } l += p + ' '; } o.push(l.trim()); return o; };
   const des = {
@@ -54,13 +54,18 @@ export function criaTelas(THREE) {
       c.fillStyle = '#ece5d8'; c.fillRect(0, 0, 960, 600); c.fillStyle = '#1b1814'; c.fillRect(0, 0, 960, 58); F(c, 600, 24); c.textBaseline = 'alphabetic'; c.fillStyle = '#ece5d8'; c.fillText(UI[lang].contato, 34, 38); c.fillStyle = '#1b1814'; F(c, 900, 76, 1); const T = PORTFOLIO[lang].contato.titulo.split(' '); c.fillText(T.slice(0, -1).join(' '), 60, 200); c.fillText(T.at(-1), 60, 284);
       F(c, 600, 30); c.fillStyle = '#a6262c'; c.fillText('LinkedIn', 62, 372); c.fillText('GitHub', 262, 372); c.fillText('E-mail', 432, 372); c.fillStyle = '#1b1814'; c.beginPath(); c.roundRect(60, 430, 340, 74, 8); c.fill(); c.fillStyle = '#ece5d8'; F(c, 650, 28); c.fillText(lang === 'pt' ? 'Escrever agora' : 'Write now', 118, 477);
     },
+    tela_cel(c) {
+      const g = c.createLinearGradient(0, 0, 0, 700); g.addColorStop(0, '#26364a'); g.addColorStop(1, '#0c0f15'); c.fillStyle = g; c.fillRect(0, 0, 330, 700); const h = new Date(); c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#f1ebe0';
+      F(c, 800, 92); c.fillText(h.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), 165, 190); F(c, 500, 25); c.fillText(h.toLocaleDateString(lang === 'pt' ? 'pt-BR' : 'en-US', { day: 'numeric', month: 'long' }), 165, 232);
+      c.fillStyle = 'rgba(241,235,224,.16)'; c.beginPath(); c.roundRect(24, 420, 282, 104, 20); c.fill(); c.textAlign = 'left'; c.fillStyle = '#f5a64d'; F(c, 700, 24); c.fillText(lang === 'pt' ? 'Alarme' : 'Alarm', 46, 462); c.fillStyle = '#f1ebe0'; F(c, 500, 23); c.fillText(lang === 'pt' ? 'Soneca, mais 5 min' : 'Snoozed, 5 more min', 46, 498);
+    },
     tela_tv(c, t) {
       c.imageSmoothingEnabled = false; if (chao.naturalWidth) c.drawImage(chao, 0, 96, 1024, 576, 0, 0, 1024, 576); else { c.fillStyle = '#23263a'; c.fillRect(0, 0, 1024, 576); } c.fillStyle = 'rgba(8,8,20,.38)'; c.fillRect(0, 0, 1024, 576);
       const x = ((t * 120) % 1500) - 180; desenha(c, 'player_andando_d', t * 6, x, 440, 128); for (let i = 0; i < 3; i++) desenha(c, i === 1 ? 'enemy_shooter_d' : 'enemy_d', t * 6 + i, x - 210 - i * 120, 440 + (i % 2) * 16, 128); const k = (t * 1.6) % 1; desenha(c, 'bullet', t * 9, x - 60 - k * 130, 440, 110, Math.PI);
       c.textAlign = 'center'; c.textBaseline = 'middle'; F(c, 900, 118, 1); c.fillStyle = 'rgba(0,0,0,.6)'; c.fillText("BEN's Game", 517, 191); c.fillStyle = '#fff'; c.fillText("BEN's Game", 512, 184); if (Math.floor(t * 1.4) % 2 === 0) { F(c, 700, 38); c.fillStyle = '#ffc37d'; c.fillText(lang === 'pt' ? 'Clique para jogar' : 'Click to play', 512, 292); } c.textAlign = 'left';
     },
   };
-  const fps = { tela_main: 1.7, tela_esq: 12, tela_note: 0, tela_tv: 14 };
+  const fps = { tela_main: 1.7, tela_esq: 12, tela_note: 0, tela_tv: 14, tela_cel: .1 };
   const pinta = (n, t) => { const l = lista[n]; l.ult = t; des[n](l.c, t); l.tex.needsUpdate = true; };
   let forca = true;
   document.fonts?.ready.then(() => { forca = true; });

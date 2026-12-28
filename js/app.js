@@ -1,4 +1,4 @@
-import { UI, PORTFOLIO, PROJETOS, OUTROS, STACK, IA, CHAT, JOGO, LINKS } from './conteudo.js';
+import { UI, PORTFOLIO, PROJETOS, OUTROS, STACK, IA, EU, CHAT, JOGO, LINKS } from './conteudo.js';
 import { CV, PDF, htmlCurriculo, nomeHab } from './curriculo.js';
 import { som } from './som.js';
 import { criaCena, LEDS, MARCAS } from './cena.js';
@@ -34,6 +34,7 @@ const PAINEIS = {
   portfolio: { tipo: 'janela', html() { const S = PORTFOLIO[lang].secoes; return `<div class="pf"><nav aria-label="${UI[lang].portfolio}"><strong>Luis Felipe</strong>${Object.entries(S).map(([k, v]) => `<button data-vai="${k}">${v}</button>`).join('')}<div class="redes"><a href="${LINKS.linkedin}" ${fora}>LinkedIn</a><a href="${LINKS.github}" ${fora}>GitHub</a><a href="mailto:${LINKS.email}">E-mail</a></div></nav><div class="corpo"><div class="cab">${fechar()}</div><div class="rola"><div class="pilha" id="secao"></div></div></div></div>`; }, liga(p) { vaiSecao(p, secao); } },
   bereanos: { tipo: 'lado', html: () => projeto('bereanos') },
   graninha: { tipo: 'lado', html: () => projeto('graninha', chatHtml()), liga: p => ligaChat(p) },
+  sobremim: { tipo: 'lado', html() { const t = EU[lang]; return `<div class="cab"><span></span>${fechar()}</div><div class="rola"><div class="pilha"><h2 class="tit" id="painel-titulo">${t.titulo}</h2><p class="lead">${t.intro}</p></div><dl class="fatos">${t.fatos().map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><dl class="pontos">${t.itens.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><div class="botoes"><button class="bt cheio" data-painel="jogo">${t.jogo}</button><button class="bt" data-painel="bereanos">${t.app}</button><button class="bt" data-painel="curriculo">${UI[lang].curriculo}</button></div></div>`; } },
   ia: { tipo: 'lado', html() { const t = IA[lang]; return `<div class="cab"><span></span>${fechar()}</div><div class="rola"><div class="pilha"><h2 class="tit" id="painel-titulo">${t.titulo}</h2><p class="lead">${t.intro}</p></div><ul class="ias">${t.itens.map(([a, b, c]) => `<li><h3>${a}<span>${b}</span></h3><p>${c}</p></li>`).join('')}</ul><div class="destaque"><h3 class="sub">${t.extraTitulo}</h3><p>${t.extra}</p><button class="bt" data-painel="graninha">${t.extraBotao}</button></div><p class="nota">${t.fim}</p></div>`; } },
   curriculo: { tipo: 'janela', html() { const u = CV[lang].ui; return `<div class="cvp"><div class="cvp-b"><div class="cvp-t"><strong>${u.titulo}</strong><a class="bt cheio" href="${PDF[lang]}" download ${fora}>${u.baixar}</a><a class="bt" href="${PDF[lang === 'pt' ? 'en' : 'pt']}" download ${fora}>${u.outro}</a>${fechar()}</div><div class="cvp-f" role="group" aria-label="${u.dica}"><button type="button" data-foco="-1" aria-pressed="true">${u.tudo}</button>${u.focos.map(([n], i) => `<button type="button" data-foco="${i}" aria-pressed="false">${nomeHab(n, lang)}</button>`).join('')}</div><p class="cvp-d" aria-live="polite">${u.dica}</p></div><div class="rola">${htmlCurriculo(lang, true)}</div></div>`; }, liga: p => ligaCurriculo(p) },
   jogo: { tipo: 'jogo', html() { const p = PROJETOS[2]; return `<div class="cab"><h2 class="sub" id="painel-titulo">Ben's Game</h2><div class="acoes"><a class="bt" href="${p.codigo}" ${fora}>${UI[lang].codigo}</a>${fechar()}</div></div><canvas tabindex="0" aria-label="Ben's Game"></canvas>`; }, liga(p) { let g, saiu = false; import('./jogo.js').then(({ Jogo }) => { if (saiu) return; const c = $('canvas', p); g = new Jogo(c, () => JOGO[lang], toque); window.__jogo = g; g.roda(); c.focus({ preventScroll: true }); }); return () => { saiu = true; g?.destroi(); }; } },
@@ -48,7 +49,7 @@ function mostra(nome, objeto) {
   if (d.tipo === 'lado') { const lp = p.offsetWidth; if (lp < innerWidth * .9) cena?.desloca(lp / 2); else cena?.desloca(.6, innerHeight * .34); } else cena?.desloca(0);
   cena?.ativo(d.tipo === 'lado'); if (nome !== 'jogo') $('[data-fecha]', p)?.focus({ preventScroll: true }); if (nome !== 'portfolio') endereco(nome); document.body.classList.add('foco');
 }
-const OBJ = { pc: ['portfolio', 'sobre'], notebook: ['portfolio', 'contato'], tv: ['jogo'], porco: ['graninha'], ovelha: ['bereanos'], robo: ['ia'], quadro_curriculo: ['curriculo'] }, DE = { curriculo: 'quadro_curriculo', portfolio: 'pc', jogo: 'tv', graninha: 'porco', bereanos: 'ovelha', ia: 'robo' };
+const OBJ = { eu: ['sobremim'], pc: ['portfolio', 'sobre'], notebook: ['portfolio', 'contato'], tv: ['jogo'], porco: ['graninha'], ovelha: ['bereanos'], robo: ['ia'], quadro_curriculo: ['curriculo'] }, DE = { sobremim: 'eu', curriculo: 'quadro_curriculo', portfolio: 'pc', jogo: 'tv', graninha: 'porco', bereanos: 'ovelha', ia: 'robo' };
 let vez = 0;
 async function abre(id) {
   if (!id || aberto) return; cena?.destaca(null);
@@ -56,7 +57,7 @@ async function abre(id) {
   if (id === 'lampada') return alternaLuz();
   if (id === 'som') { cena.pula('som'); return trocaSom(); }
   document.body.classList.add('foco'); const eu = ++vez0; $('#voltar').hidden = false;
-  if (OBJ[id]) { const [n, s] = OBJ[id]; if (s) secao = s; const lado = PAINEIS[n].tipo === 'lado'; if (lado) { cena.pula(id); cena.vaiPara(id); if (!parado) await new Promise(r => setTimeout(r, 420)); } else await cena.vaiPara(id); if (eu === vez0) mostra(n, id); }
+  if (OBJ[id]) { const [n, s] = OBJ[id]; if (s) secao = s; const lado = PAINEIS[n].tipo === 'lado'; if (lado) { if (id !== 'eu') cena.pula(id); cena.vaiPara(id); if (!parado) await new Promise(r => setTimeout(r, 420)); } else await cena.vaiPara(id); if (eu === vez0) mostra(n, id); }
   else { await cena.vaiPara(id); if (eu === vez0) fala(UI[lang].legenda[id], 0); }
 }
 let vez0 = 0;
@@ -138,7 +139,7 @@ const paraRonda = () => { if (ronda) { clearInterval(ronda); ronda = 0; $$('#mar
 // puxar o painel para baixo fecha, como nos apps do celular
 { let y0 = null; const p = $('#painel'); p.addEventListener('touchstart', e => { const t = e.target; y0 = innerWidth <= 720 && p.classList.contains('lado') && (t.closest('.cab') || ($('.rola', p)?.scrollTop <= 0 && !t.closest('.falas,input,button,a'))) ? e.touches[0].clientY : null; }, { passive: true }); p.addEventListener('touchmove', e => { if (y0 === null) return; const d = Math.max(0, e.touches[0].clientY - y0); p.style.transform = d > 8 ? `translateY(${d}px)` : ''; }, { passive: true }); p.addEventListener('touchend', e => { if (y0 === null) return; const d = e.changedTouches[0].clientY - y0; p.style.transform = ''; y0 = null; if (d > 110) fecha(); }); }
 const aoPassar = id => { $$('#marcas span').forEach(s => s.classList.toggle('viva', s.dataset.id === id)); };
-const hash = location.hash.slice(1), direto = { portfolio: 'portfolio', sobre: 'portfolio', experiencia: 'portfolio', projetos: 'portfolio', stack: 'portfolio', contato: 'portfolio', bereanos: 'bereanos', graninha: 'graninha', ia: 'ia', jogo: 'jogo', curriculo: 'curriculo' }[hash];
+const hash = location.hash.slice(1), direto = { portfolio: 'portfolio', sobre: 'portfolio', experiencia: 'portfolio', projetos: 'portfolio', stack: 'portfolio', contato: 'portfolio', bereanos: 'bereanos', graninha: 'graninha', ia: 'ia', sobremim: 'sobremim', jogo: 'jogo', curriculo: 'curriculo' }[hash];
 try {
   cena = await criaCena($('#cena'), { movel, parado, aoPassar, nivelSom: som.nivel, aoClicar: id => { paraRonda(); abre(id); }, progresso: p => { $('#carga b').style.transform = `scaleX(${p})`; } });
   window.__cena = cena; cena.idioma(lang); const l = +guarda.le('led') || 0; if (LEDS[l]) poeLed(l);

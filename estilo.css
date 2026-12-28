@@ -59,6 +59,7 @@ body.foco #marcas { opacity: 0; }
 #legenda { position: fixed; z-index: 5; left: 50%; bottom: max(40px, env(safe-area-inset-bottom)); max-width: min(560px, calc(100vw - 40px)); transform: translate(-50%, 12px); padding: 12px 18px; border-radius: 9px; background: var(--creme); color: var(--tinta); font-weight: 600; text-align: center; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; }
 #legenda.viva { opacity: 1; transform: translate(-50%, 0); }
 body:not(.foco) #legenda { bottom: 128px; }
+@media (max-height: 480px) and (orientation: landscape) { body.foco #legenda { left: auto; right: 20px; bottom: 16px; max-width: 250px; transform: translate(0, 12px); } body.foco #legenda.viva { transform: none; } }
 
 /* painéis */
 #veu { position: fixed; inset: 0; z-index: 7; background: #07090c99; animation: some .3s; }

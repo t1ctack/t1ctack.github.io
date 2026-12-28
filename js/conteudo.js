@@ -12,23 +12,23 @@ export const UI = {
   pt: {
     cargo: 'Estagiário em Engenharia de Software na B3',
     dica: 'Arraste para girar. Clique nos objetos.', dicaToque: 'Arraste para girar. Toque nos objetos.',
-    carregando: 'Acendendo as luzes', portfolio: 'Portfólio', ia: 'IA', curriculo: 'Currículo', contato: 'Contato', voltar: 'Voltar', fechar: 'Fechar',
+    carregando: 'Acendendo as luzes', portfolio: 'Portfólio', ia: 'IA', eu: 'Sobre mim', curriculo: 'Currículo', contato: 'Contato', voltar: 'Voltar', fechar: 'Fechar',
     rapido: 'Versão rápida', led: 'Cor do LED', luz: 'Luminária', som: 'Música', ligaSom: 'Ligar a música', tiraSom: 'Silenciar a música', idioma: 'English',
     sem3d: 'Seu navegador não abriu a cena 3D, então aqui está o portfólio direto.',
-    rotulos: { pc: 'Portfólio', notebook: 'Contato', quadro_curriculo: 'Currículo', tv: "Jogar Ben's Game", porco: 'GranInhA', ovelha: 'Bereanos', robo: 'Como uso IA', gato: 'Gato', lampada: 'Luminária', som: 'Música', quadro_cruz: 'Jesus is King', quadro_rede: 'Redes neurais', quadro_agentes: 'Agentes', quadro_prompt: 'Da ideia ao deploy' },
+    rotulos: { eu: 'Sobre mim', pc: 'Portfólio', notebook: 'Contato', quadro_curriculo: 'Currículo', tv: "Jogar Ben's Game", porco: 'GranInhA', ovelha: 'Bereanos', robo: 'Como uso IA', gato: 'Gato', lampada: 'Luminária', som: 'Música', quadro_cruz: 'Jesus is King', quadro_rede: 'Redes neurais', quadro_agentes: 'Agentes', quadro_prompt: 'Da ideia ao deploy', quadro_estante: 'Estante geek' },
     gato: ['Miau.', 'Ele revisa os commits.', 'Dormindo em produção.', 'Aprovado sem comentários.'],
-    legenda: { quadro_cruz: 'Jesus is King. O que vem antes de qualquer projeto.', quadro_rede: 'Redes neurais: entrada, peso, saída.', quadro_agentes: 'O ciclo de um agente: pensar, agir, observar e repetir.', quadro_prompt: 'O caminho que faço todo dia no trabalho.' },
+    legenda: { quadro_cruz: 'Jesus is King. O que vem antes de qualquer projeto.', quadro_rede: 'Redes neurais: entrada, peso, saída.', quadro_agentes: 'O ciclo de um agente: pensar, agir, observar e repetir.', quadro_prompt: 'O caminho que faço todo dia no trabalho.', quadro_estante: 'Código, mangá e miniaturas. O pato ajuda a achar bug.' },
     codigo: 'Ver código', abrir: 'Abrir o app', jogar: 'Jogar', detalhes: 'Ver detalhes', copiar: 'Copiar e-mail', copiado: 'E-mail copiado',
   },
   en: {
     cargo: 'Software Engineering Intern at B3',
     dica: 'Drag to look around. Click the objects.', dicaToque: 'Drag to look around. Tap the objects.',
-    carregando: 'Turning on the lights', portfolio: 'Portfolio', ia: 'AI', curriculo: 'Resume', contato: 'Contact', voltar: 'Back', fechar: 'Close',
+    carregando: 'Turning on the lights', portfolio: 'Portfolio', ia: 'AI', eu: 'About me', curriculo: 'Resume', contato: 'Contact', voltar: 'Back', fechar: 'Close',
     rapido: 'Quick version', led: 'LED color', luz: 'Lamp', som: 'Music', ligaSom: 'Turn music on', tiraSom: 'Mute music', idioma: 'Português',
     sem3d: "Your browser couldn't open the 3D scene, so here is the portfolio itself.",
-    rotulos: { pc: 'Portfolio', notebook: 'Contact', quadro_curriculo: 'Resume', tv: "Play Ben's Game", porco: 'GranInhA', ovelha: 'Bereanos', robo: 'How I use AI', gato: 'Cat', lampada: 'Lamp', som: 'Music', quadro_cruz: 'Jesus is King', quadro_rede: 'Neural networks', quadro_agentes: 'Agents', quadro_prompt: 'From idea to deploy' },
+    rotulos: { eu: 'About me', pc: 'Portfolio', notebook: 'Contact', quadro_curriculo: 'Resume', tv: "Play Ben's Game", porco: 'GranInhA', ovelha: 'Bereanos', robo: 'How I use AI', gato: 'Cat', lampada: 'Lamp', som: 'Music', quadro_cruz: 'Jesus is King', quadro_rede: 'Neural networks', quadro_agentes: 'Agents', quadro_prompt: 'From idea to deploy', quadro_estante: 'Geek shelf' },
     gato: ['Meow.', 'He reviews the commits.', 'Sleeping in production.', 'Approved, no comments.'],
-    legenda: { quadro_cruz: 'Jesus is King. What comes before any project.', quadro_rede: 'Neural networks: input, weight, output.', quadro_agentes: 'The agent loop: think, act, observe, repeat.', quadro_prompt: '“From idea to deploy”: the path I walk every day at work.' },
+    legenda: { quadro_cruz: 'Jesus is King. What comes before any project.', quadro_rede: 'Neural networks: input, weight, output.', quadro_agentes: 'The agent loop: think, act, observe, repeat.', quadro_prompt: '“From idea to deploy”: the path I walk every day at work.', quadro_estante: 'Code, manga and figures. The duck helps me find bugs.' },
     codigo: 'View code', abrir: 'Open the app', jogar: 'Play', detalhes: 'See details', copiar: 'Copy email', copiado: 'Email copied',
   },
 };
@@ -184,6 +184,26 @@ export const STACK = [
   { pt: 'Dados e nuvem', en: 'Data and cloud', itens: [['MySQL', 'UniFECAF Flix'], ['Firestore', 'Bereanos, GranInhA'], ['Firebase Hosting', 'Bereanos'], ['GitHub Actions', 'Bereanos, Tarefas']] },
   { pt: 'IA no dia a dia', en: 'Everyday AI', itens: [['Cursor', { pt: 'no trabalho', en: 'at work' }], ['GitHub Copilot', { pt: 'código', en: 'code' }], ['Claude', { pt: 'projetos pessoais', en: 'personal projects' }], ['ChatGPT', { pt: 'dúvidas e imagens', en: 'questions and images' }]] },
 ];
+
+// A idade se atualiza sozinha. Só o mês e o ano ficam aqui, porque este arquivo é público:
+// ela vira quando o mês do aniversário termina.
+const NASCIMENTO = { ano: 2007, mes: 2 };
+export const idade = (hoje = new Date()) => hoje.getFullYear() - NASCIMENTO.ano - (hoje.getMonth() + 1 <= NASCIMENTO.mes ? 1 : 0);
+
+export const EU = {
+  pt: {
+    titulo: 'Oi, eu sou o Luis.', intro: 'Você me pegou no cochilo. Já que está aqui, deixa eu me apresentar.',
+    fatos: () => [['Nome', 'Luis Felipe Rodrigues de Souza'], ['Idade', `${idade()} anos`], ['Onde moro', 'Embu das Artes, SP'], ['Fé', 'Cristão']],
+    itens: [['Jogar', 'Jogos online competitivos, de preferência valendo ranking.'], ['Criar', 'Vídeos, jogos e sites. Este loft é um deles.'], ['Uma curiosidade', 'Eu faço lives.']],
+    jogo: "Jogar o Ben's Game", app: 'Conhecer o Bereanos',
+  },
+  en: {
+    titulo: "Hi, I'm Luis.", intro: 'You caught me napping. Since you are here, let me introduce myself.',
+    fatos: () => [['Name', 'Luis Felipe Rodrigues de Souza'], ['Age', `${idade()}`], ['Home', 'Embu das Artes, Brazil'], ['Faith', 'Christian']],
+    itens: [['Playing', 'Competitive online games, ideally ranked.'], ['Making', 'Videos, games and websites. This loft is one of them.'], ['Fun fact', 'I livestream.']],
+    jogo: "Play Ben's Game", app: 'See Bereanos',
+  },
+};
 
 export const IA = {
   pt: {
