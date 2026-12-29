@@ -145,7 +145,7 @@ export const PROJETOS = [
     },
   },
   {
-    id: 'bensgame', nome: "Ben's Game", painel: 'jogo', codigo: repo('Ben-s-game'),
+    id: 'bensgame', nome: "Ben's Game", painel: 'jogo', codigo: repo('bens-game'),
     fotos: ['assets/bens-game.webp'], tec: ['GameMaker', 'GML', 'Pixel art'],
     pt: {
       resumo: 'Jogo de sobrevivência em ondas, com inimigos que atiram, poderes e um chefe a cada cinco ondas.',
@@ -174,8 +174,8 @@ export const OUTROS = [
   { nome: 'Gerenciador de Tarefas', url: repo('gerenciadorTarefasTechflow'), tec: 'Python, Flask, pytest', pt: 'Quadro Kanban com API REST e testes rodando no GitHub Actions.', en: 'Kanban board with a REST API and tests running on GitHub Actions.' },
   { nome: 'UniFECAF Flix API', url: repo('unifecaf-flix'), tec: 'Node.js, Express, MySQL', pt: 'API REST de filmes organizada em MVC.', en: 'REST API for movies, organized as MVC.' },
   { nome: 'MegaStore Search', url: repo('megastore-search'), tec: 'Rust', pt: 'Busca em catálogo de produtos com índice em HashMap.', en: 'Product catalog search with a HashMap index.' },
-  { nome: 'Sistema Automotivo', url: repo('sistema-automotivo'), tec: 'Java, Spring Boot, MySQL', pt: 'Cadastro de marcas, modelos e veículos.', en: 'Registry of brands, models and vehicles.' },
-  { nome: 'Xadrez', url: repo('XadrezC-'), tec: 'C#', pt: 'Jogo de xadrez no console, com as regras de cada peça.', en: 'Console chess with the rules of each piece.' },
+  { nome: 'Sistema Automotivo', tec: 'Java, Spring Boot, MySQL', pt: 'Cadastro de marcas, modelos e veículos. Código privado.', en: 'Registry of brands, models and vehicles. Private code.' },
+  { nome: 'Xadrez', url: repo('xadrez-csharp'), tec: 'C#', pt: 'Jogo de xadrez no console, com as regras de cada peça.', en: 'Console chess with the rules of each piece.' },
 ];
 
 export const STACK = [

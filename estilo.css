@@ -120,7 +120,7 @@ body:not(.foco) #legenda { bottom: 128px; }
 .capa img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; transition: transform .3s; } .capa:hover img { transform: scale(1.03); }
 .proj h3 { font-size: 25px; font-weight: 800; font-stretch: 118%; line-height: 1.1; margin-top: 3px; } .proj p { margin: 9px 0 0; color: #ddd6c9; }
 .tec { color: var(--fraco); font-size: 14.5px; } .proj .tec { color: var(--fraco); margin-top: 8px; } .proj .botoes { margin-top: 15px; } .proj .botoes .bt { min-height: 40px; font-size: 14.5px; }
-.outros { list-style: none; padding: 0; margin: 14px 0 0; } .outros a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; padding: 14px 0; border-top: 1px solid var(--linha); text-decoration: none; } .outros strong { font-weight: 700; } .outros a:hover strong { color: var(--ambar); } .outros span { color: var(--fraco); font-size: 14.5px; text-align: right; } .outros em { grid-column: 1/-1; font-style: normal; color: var(--meio); font-size: 15px; }
+.outros { list-style: none; padding: 0; margin: 14px 0 0; } .outros a, .outros div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; padding: 14px 0; border-top: 1px solid var(--linha); text-decoration: none; } .outros strong { font-weight: 700; } .outros a:hover strong { color: var(--ambar); } .outros span { color: var(--fraco); font-size: 14.5px; text-align: right; } .outros em { grid-column: 1/-1; font-style: normal; color: var(--meio); font-size: 15px; }
 
 .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 46px; margin-top: 32px; }
 .stack h3 { font-size: 18.5px; font-weight: 750; font-stretch: 108%; padding-bottom: 9px; border-bottom: 2px solid var(--ambar); }
