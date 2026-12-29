@@ -30,6 +30,8 @@ const PAL = { com: '#7d8794', kw: '#f08a6b', str: '#a8c97f', fn: '#7fc4d6', num:
 const RE = /(\/\/.*)|('[^']*')|\b(export|function|if|return|const)\b|\b([a-zA-Z]+)(?=\()|\b(\d+|NONE)\b/g;
 function linhaCodigo(c, l, x, y, max) { let p = 0, u = 0; const lg = c.measureText('0').width; const t = (s, cor) => { const r = s.slice(0, Math.max(0, max - u)); if (r) { c.fillStyle = cor; c.fillText(r, x + u * lg, y); } u += s.length; }; for (const m of l.matchAll(RE)) { t(l.slice(p, m.index), PAL.pad); t(m[0], m[1] ? PAL.com : m[2] ? PAL.str : m[3] ? PAL.kw : m[4] ? PAL.fn : PAL.num); p = m.index + m[0].length; } t(l.slice(p), PAL.pad); }
 
+const capa = new Image(); capa.src = 'assets/xeque-brutal.webp';
+
 export function criaTelas(THREE) {
   let lang = 'pt'; const lista = {};
   const nova = (n, w, h) => { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; lista[n] = { cv, c: cv.getContext('2d'), tex, ult: -9 }; };
@@ -59,10 +61,17 @@ export function criaTelas(THREE) {
       F(c, 800, 92); c.fillText(h.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), 165, 190); F(c, 500, 25); c.fillText(h.toLocaleDateString(lang === 'pt' ? 'pt-BR' : 'en-US', { day: 'numeric', month: 'long' }), 165, 232);
       c.fillStyle = 'rgba(241,235,224,.16)'; c.beginPath(); c.roundRect(24, 420, 282, 104, 20); c.fill(); c.textAlign = 'left'; c.fillStyle = '#f5a64d'; F(c, 700, 24); c.fillText(lang === 'pt' ? 'Alarme' : 'Alarm', 46, 462); c.fillStyle = '#f1ebe0'; F(c, 500, 23); c.fillText(lang === 'pt' ? 'Soneca, mais 5 min' : 'Snoozed, 5 more min', 46, 498);
     },
+    // Dois jogos lado a lado: o clique abre a tela de escolha.
     tela_tv(c, t) {
-      c.imageSmoothingEnabled = false; if (chao.naturalWidth) c.drawImage(chao, 0, 96, 1024, 576, 0, 0, 1024, 576); else { c.fillStyle = '#23263a'; c.fillRect(0, 0, 1024, 576); } c.fillStyle = 'rgba(8,8,20,.38)'; c.fillRect(0, 0, 1024, 576);
-      const x = ((t * 120) % 1500) - 180; desenha(c, 'player_andando_d', t * 6, x, 440, 128); for (let i = 0; i < 3; i++) desenha(c, i === 1 ? 'enemy_shooter_d' : 'enemy_d', t * 6 + i, x - 210 - i * 120, 440 + (i % 2) * 16, 128); const k = (t * 1.6) % 1; desenha(c, 'bullet', t * 9, x - 60 - k * 130, 440, 110, Math.PI);
-      c.textAlign = 'center'; c.textBaseline = 'middle'; F(c, 900, 118, 1); c.fillStyle = 'rgba(0,0,0,.6)'; c.fillText("BEN's Game", 517, 191); c.fillStyle = '#fff'; c.fillText("BEN's Game", 512, 184); if (Math.floor(t * 1.4) % 2 === 0) { F(c, 700, 38); c.fillStyle = '#ffc37d'; c.fillText(lang === 'pt' ? 'Clique para jogar' : 'Click to play', 512, 292); } c.textAlign = 'left';
+      const meio = (x, desenho) => { c.save(); c.beginPath(); c.rect(x, 0, 510, 576); c.clip(); desenho(); c.restore(); }, titulo = (a, b, x) => { c.textAlign = 'center'; c.textBaseline = 'middle'; F(c, 900, 82, 1); [a, b].forEach((l, i) => { c.fillStyle = 'rgba(0,0,0,.65)'; c.fillText(l, x + 4, 135 + i * 84); c.fillStyle = '#fff'; c.fillText(l, x, 130 + i * 84); }); };
+      c.fillStyle = '#0a0c12'; c.fillRect(0, 0, 1024, 576);
+      meio(0, () => { if (capa.naturalWidth) { const z = 1.06 + Math.sin(t * .35) * .05, h = 576 * z, w = h * capa.naturalWidth / capa.naturalHeight; c.drawImage(capa, 255 - w * .52, 288 - h * .5, w, h); } c.fillStyle = 'rgba(6,7,12,.42)'; c.fillRect(0, 0, 510, 576); titulo('Xeque', 'Brutal', 255); });
+      meio(514, () => {
+        c.imageSmoothingEnabled = false; if (chao.naturalWidth) c.drawImage(chao, 0, 96, 1024, 576, 0, 0, 1024, 576); c.fillStyle = 'rgba(8,8,20,.38)'; c.fillRect(514, 0, 510, 576);
+        const x = 414 + ((t * 120) % 1100); desenha(c, 'player_andando_d', t * 6, x, 410, 128); for (let i = 0; i < 3; i++) desenha(c, i === 1 ? 'enemy_shooter_d' : 'enemy_d', t * 6 + i, x - 190 - i * 120, 410 + (i % 2) * 16, 128); const k = (t * 1.6) % 1; desenha(c, 'bullet', t * 9, x - 60 - k * 110, 410, 110, Math.PI); c.imageSmoothingEnabled = true;
+        titulo("Ben's", 'Game', 769);
+      });
+      c.textAlign = 'center'; c.textBaseline = 'middle'; F(c, 700, 34); c.fillStyle = 'rgba(6,7,12,.78)'; c.fillRect(0, 506, 1024, 70); c.fillStyle = Math.floor(t * 1.4) % 2 ? '#ffc37d' : '#f1ebe0'; c.fillText(lang === 'pt' ? 'Escolha um jogo' : 'Pick a game', 512, 542); c.textAlign = 'left';
     },
   };
   const fps = { tela_main: 1.7, tela_esq: 12, tela_note: 0, tela_tv: 14, tela_cel: .1 };
