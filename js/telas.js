@@ -30,7 +30,7 @@ const PAL = { com: '#7d8794', kw: '#f08a6b', str: '#a8c97f', fn: '#7fc4d6', num:
 const RE = /(\/\/.*)|('[^']*')|\b(export|function|if|return|const)\b|\b([a-zA-Z]+)(?=\()|\b(\d+|NONE)\b/g;
 function linhaCodigo(c, l, x, y, max) { let p = 0, u = 0; const lg = c.measureText('0').width; const t = (s, cor) => { const r = s.slice(0, Math.max(0, max - u)); if (r) { c.fillStyle = cor; c.fillText(r, x + u * lg, y); } u += s.length; }; for (const m of l.matchAll(RE)) { t(l.slice(p, m.index), PAL.pad); t(m[0], m[1] ? PAL.com : m[2] ? PAL.str : m[3] ? PAL.kw : m[4] ? PAL.fn : PAL.num); p = m.index + m[0].length; } t(l.slice(p), PAL.pad); }
 
-const capa = new Image(); capa.src = 'assets/xeque-brutal.webp';
+const foto = n => { const i = new Image(); i.src = `assets/${n}.webp`; return i; }, capa = foto('console-xeque'), FICHAS = [capa, foto('console-ben')], rosto = foto('luis-avatar');
 
 export function criaTelas(THREE) {
   let lang = 'pt'; const lista = {};
@@ -61,17 +61,15 @@ export function criaTelas(THREE) {
       F(c, 800, 92); c.fillText(h.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }), 165, 190); F(c, 500, 25); c.fillText(h.toLocaleDateString(lang === 'pt' ? 'pt-BR' : 'en-US', { day: 'numeric', month: 'long' }), 165, 232);
       c.fillStyle = 'rgba(241,235,224,.16)'; c.beginPath(); c.roundRect(24, 420, 282, 104, 20); c.fill(); c.textAlign = 'left'; c.fillStyle = '#f5a64d'; F(c, 700, 24); c.fillText(lang === 'pt' ? 'Alarme' : 'Alarm', 46, 462); c.fillStyle = '#f1ebe0'; F(c, 500, 23); c.fillText(lang === 'pt' ? 'Soneca, mais 5 min' : 'Snoozed, 5 more min', 46, 498);
     },
-    // Dois jogos lado a lado: o clique abre a tela de escolha.
+    // A home do videogame, trocando sozinha entre os dois jogos. O clique abre a home de verdade (js/console.js).
     tela_tv(c, t) {
-      const meio = (x, desenho) => { c.save(); c.beginPath(); c.rect(x, 0, 510, 576); c.clip(); desenho(); c.restore(); }, titulo = (a, b, x) => { c.textAlign = 'center'; c.textBaseline = 'middle'; F(c, 900, 82, 1); [a, b].forEach((l, i) => { c.fillStyle = 'rgba(0,0,0,.65)'; c.fillText(l, x + 4, 135 + i * 84); c.fillStyle = '#fff'; c.fillText(l, x, 130 + i * 84); }); };
-      c.fillStyle = '#0a0c12'; c.fillRect(0, 0, 1024, 576);
-      meio(0, () => { if (capa.naturalWidth) { const z = 1.06 + Math.sin(t * .35) * .05, h = 576 * z, w = h * capa.naturalWidth / capa.naturalHeight; c.drawImage(capa, 255 - w * .52, 288 - h * .5, w, h); } c.fillStyle = 'rgba(6,7,12,.42)'; c.fillRect(0, 0, 510, 576); titulo('Xeque', 'Brutal', 255); });
-      meio(514, () => {
-        c.imageSmoothingEnabled = false; if (chao.naturalWidth) c.drawImage(chao, 0, 96, 1024, 576, 0, 0, 1024, 576); c.fillStyle = 'rgba(8,8,20,.38)'; c.fillRect(514, 0, 510, 576);
-        const x = 414 + ((t * 120) % 1100); desenha(c, 'player_andando_d', t * 6, x, 410, 128); for (let i = 0; i < 3; i++) desenha(c, i === 1 ? 'enemy_shooter_d' : 'enemy_d', t * 6 + i, x - 190 - i * 120, 410 + (i % 2) * 16, 128); const k = (t * 1.6) % 1; desenha(c, 'bullet', t * 9, x - 60 - k * 110, 410, 110, Math.PI); c.imageSmoothingEnabled = true;
-        titulo("Ben's", 'Game', 769);
-      });
-      c.textAlign = 'center'; c.textBaseline = 'middle'; F(c, 700, 34); c.fillStyle = 'rgba(6,7,12,.78)'; c.fillRect(0, 506, 1024, 70); c.fillStyle = Math.floor(t * 1.4) % 2 ? '#ffc37d' : '#f1ebe0'; c.fillText(lang === 'pt' ? 'Escolha um jogo' : 'Pick a game', 512, 542); c.textAlign = 'left';
+      const vez = Math.floor(t / 6) % 2, W = 1024, H = 576, L = 52; c.fillStyle = '#0a0c12'; c.fillRect(0, 0, W, H); c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+      if (!vez) { if (capa.naturalWidth) { const z = 1.02 + (t % 6) * .012, w = W * z, h = H * z; c.drawImage(capa, (W - w) / 2 + 60, (H - h) / 2 - 10, w, h); } }
+      else { c.imageSmoothingEnabled = false; if (chao.naturalWidth) c.drawImage(chao, 0, 96, W, H, 0, 0, W, H); const x = 520 + ((t % 6) * 90); desenha(c, 'player_andando_d', t * 6, x, 210, 136); for (let i = 0; i < 2; i++) desenha(c, i ? 'enemy_shooter_d' : 'enemy_d', t * 6 + i, x - 170 - i * 120, 214 + i * 14, 128); desenha(c, 'bullet', t * 9, x - 50 - ((t * 1.6) % 1) * 110, 210, 110, Math.PI); c.imageSmoothingEnabled = true; }
+      let g = c.createLinearGradient(0, 0, 720, 0); g.addColorStop(0, 'rgba(7,9,13,.86)'); g.addColorStop(1, 'rgba(7,9,13,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H); g = c.createLinearGradient(0, H, 0, 190); g.addColorStop(0, 'rgba(7,9,13,.92)'); g.addColorStop(1, 'rgba(7,9,13,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      if (rosto.naturalWidth) { c.save(); c.beginPath(); c.arc(L + 28, 58, 28, 0, 7); c.clip(); c.drawImage(rosto, L, 30, 56, 56); c.restore(); } c.fillStyle = '#f1ebe0'; F(c, 700, 28); c.fillText('t1ctack', L + 72, 68); c.textAlign = 'right'; c.fillText(new Date().toLocaleTimeString(lang === 'pt' ? 'pt-BR' : 'en-US', { hour: '2-digit', minute: '2-digit' }), W - L, 68); c.textAlign = 'left';
+      F(c, 900, 86, 1); c.fillStyle = '#fff'; (vez ? ["Ben's", 'Game'] : ['Xeque', 'Brutal']).forEach((l, i) => c.fillText(l, L - 4, 206 + i * 82));
+      let x = L; FICHAS.forEach((im, i) => { const h = i === vez ? 178 : 140, w = h * 1.6, y = 530 - h; c.save(); c.beginPath(); c.roundRect(x, y, w, h, 14); c.clip(); c.fillStyle = '#171b22'; c.fillRect(x, y, w, h); if (im.naturalWidth) { const k = im.naturalHeight * 1.6; c.drawImage(im, (im.naturalWidth - k) / 2, 0, k, im.naturalHeight, x, y, w, h); } c.restore(); if (i === vez) { c.strokeStyle = '#f5a64d'; c.lineWidth = 7; c.beginPath(); c.roundRect(x - 7, y - 7, w + 14, h + 14, 19); c.stroke(); } x += w + 28; });
     },
   };
   const fps = { tela_main: 1.7, tela_esq: 12, tela_note: 0, tela_tv: 14, tela_cel: .1 };
@@ -80,4 +78,4 @@ export function criaTelas(THREE) {
   document.fonts?.ready.then(() => { forca = true; });
   return { lista, idioma(l) { lang = l; forca = true; }, passo(t) { for (const n in lista) if (forca || (fps[n] && t - lista[n].ult > 1 / fps[n])) pinta(n, t); if (forca && folhaPronta()) forca = false; } };
 }
-const folhaPronta = () => chao.complete;
+const folhaPronta = () => chao.complete && rosto.complete && FICHAS.every(f => f.complete);

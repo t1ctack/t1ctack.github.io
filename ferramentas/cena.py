@@ -492,11 +492,12 @@ for j,l_ in enumerate(CO):
         if v_=='1': hs.append(emis(box('hp',((i-3.5)*c_+.0005,-.008,.012+(5-j)*c_),((i-2.5)*c_-.0005,.008,.012+(6-j)*c_-.001),'branco'),'geek'))
 place(hs,Matrix.Translation((.82,ey0+.10,z[0]))@Matrix.Rotation(-.1,4,'Z'))
 # controle sem marca, no suporte
-def controle():
-    o=[blob([box('c',(-.052,-.014,.0),(.052,.014,.040),'creme',bev=.010),sph('c',(-.050,.0,.004),(.021,.017,.034),'creme',rot=(0,.35,0)),sph('c',(.050,.0,.004),(.021,.017,.034),'creme',rot=(0,-.35,0))],'ctr',.005,'creme',QE,4,1200)]
-    for x_,z_ in ((-.021,.008),(.021,.008)): o+=[cyl('an',(x_,-.012,z_),(x_,-.0225,z_),.0055,'fosco',id=QE,seg=14),cyl('an',(x_,-.0205,z_),(x_,-.0235,z_),.0085,'fosco',id=QE,seg=18)]
-    for a_,b_,m_ in ((0,.009,'amar'),(0,-.009,'teal'),(.009,0,'coral'),(-.009,0,'roxo')): o.append(cyl('bt',(.041+a_,-.012,.025+b_),(.041+a_,-.0185,.025+b_),.0040,m_,id=QE,seg=12))
-    o+=[box('dp',(-.052,-.0185,.022),(-.030,-.012,.028),'fosco',id=QE,bev=.001),box('dp',(-.044,-.0185,.014),(-.038,-.012,.036),'fosco',id=QE,bev=.001)]; return o
+def controle(I=None):
+    I=I or QE
+    o=[blob([box('c',(-.052,-.014,.0),(.052,.014,.040),'creme',bev=.010),sph('c',(-.050,.0,.004),(.021,.017,.034),'creme',rot=(0,.35,0)),sph('c',(.050,.0,.004),(.021,.017,.034),'creme',rot=(0,-.35,0))],'ctr',.005,'creme',I,4,1200)]
+    for x_,z_ in ((-.021,.008),(.021,.008)): o+=[cyl('an',(x_,-.012,z_),(x_,-.0225,z_),.0055,'fosco',id=I,seg=14),cyl('an',(x_,-.0205,z_),(x_,-.0235,z_),.0085,'fosco',id=I,seg=18)]
+    for a_,b_,m_ in ((0,.009,'amar'),(0,-.009,'teal'),(.009,0,'coral'),(-.009,0,'roxo')): o.append(cyl('bt',(.041+a_,-.012,.025+b_),(.041+a_,-.0185,.025+b_),.0040,m_,id=I,seg=12))
+    o+=[box('dp',(-.052,-.0185,.022),(-.030,-.012,.028),'fosco',id=I,bev=.001),box('dp',(-.044,-.0185,.014),(-.038,-.012,.036),'fosco',id=I,bev=.001)]; return o
 ct=controle(); place(ct,Matrix.Translation((0,0,.062))@Matrix.Rotation(math.radians(-16),4,'X')); ct+=[box('sp',(-.04,-.03,0),(.04,.035,.008),'fosco',id=QE,bev=.002),box('sp',(-.014,.012,.006),(.014,.022,.062),'fosco',id=QE)]; place(ct,Matrix.Translation((1.03,ey0+.09,z[0]))@Matrix.Rotation(.08,4,'Z')@Matrix.Scale(1.15,4))
 bm=bmesh.new(); bmesh.ops.create_icosphere(bm,subdivisions=1,radius=.032); o=obj('d20',bm); reg(o,'B',QE,'roxo'); o.matrix_world=Matrix.Translation((1.225,ey0+.075,z[0]+.0322))@Matrix.Rotation(.4,4,'Z')
 
@@ -672,6 +673,21 @@ def porco():
     return os
 place(porco(),Matrix.Translation((.28,1.46,.603))@Matrix.Rotation(math.radians(58),4,'Z')@Matrix.Scale(1.35,4))
 lathe('vasor',[(0,0),(.07,0),(.09,.16),(.08,.16),(.07,.13),(0,.13)],(.25,3.3,.6),'vaso'); folhas((.25,3.3,.765),18,.33,.045,'folha',.9,5,.75)
+
+# videogame de cartucho no rack: modelo inventado para o loft, liga na TV
+def videogame():
+    I='tv'; o=[box('vg',(-.14,-.10,.012),(.14,.10,.050),'fosco',id=I,bev=.010,seg=3),box('vg',(-.145,-.105,.053),(.145,.105,.092),'creme',id=I,bev=.014,seg=4)]
+    o.append(emis(box('vgl',(-.132,-.1010,.0495),(.132,-.0960,.0535),'branco'),'teclado'))
+    for x_ in (-.11,.11):
+        for y_ in (-.07,.07): o.append(cyl('vgp',(x_,y_,0),(x_,y_,.014),.012,'fosco',id=I,seg=14))
+    o+=[box('vgf',(-.062,-.016,.0915),(.062,.030,.0945),'fosco',id=I,bev=.002),box('vgc',(-.052,-.006,.094),(.052,.018,.158),'coral',id=I,bev=.004),box('vgr',(-.040,-.0085,.106),(.040,-.0055,.146),'creme',id=I,bev=.001),box('vgr',(-.040,-.0095,.119),(.040,-.0080,.130),'teal',id=I)]
+    for k in range(5): o.append(box('vgg',(-.128+k*.011,-.055,.0915),(-.123+k*.011,.055,.0935),'fosco',id=I))
+    o+=[cyl('vgb',(.108,-.060,.0905),(.108,-.060,.0965),.014,'amar',id=I,seg=24),cyl('vgb',(.108,-.022,.0905),(.108,-.022,.0955),.009,'fosco',id=I,seg=20)]
+    for x_ in (-.045,.045): o+=[cyl('vge',(x_,-.0985,.031),(x_,-.1015,.031),.0125,'aco2',id=I,seg=20),cyl('vge',(x_,-.1008,.031),(x_,-.1022,.031),.0075,'fosco',id=I,seg=16)]
+    return o
+place(videogame(),Matrix.Translation((.178,2.995,.601))@Matrix.Rotation(math.radians(88),4,'Z')@Matrix.Scale(1.2,4))
+cg=controle('tv'); place(cg,Matrix.Translation((.42,2.93,.624))@Matrix.Rotation(math.radians(72),4,'Z')@Matrix.Rotation(math.radians(-62),4,'X')@Matrix.Scale(1.25,4))
+tube('cabo_vg',[(.302,2.945,.638),(.335,2.90,.606),(.36,2.86,.6045),(.395,2.90,.612)],.0028,'fosco',id='tv',bez=True)
 
 # ---------- canto da janela ----------
 bpy.ops.object.select_all(action='DESELECT'); before=set(bpy.data.objects)

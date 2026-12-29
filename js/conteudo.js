@@ -5,6 +5,7 @@ export const LINKS = {
   github: 'https://github.com/t1ctack',
   email: 'luisfelipetrabalho8@gmail.com',
   bereanos: 'https://appbereanos.web.app/',
+  graninha: 'https://graninha-wheat.vercel.app',
 };
 const repo = n => `https://github.com/t1ctack/${n}`;
 
@@ -12,7 +13,7 @@ export const UI = {
   pt: {
     cargo: 'Estagiário em Engenharia de Software na B3',
     dica: 'Arraste para girar. Clique nos objetos.', dicaToque: 'Arraste para girar. Toque nos objetos.',
-    carregando: 'Acendendo as luzes', portfolio: 'Portfólio', ia: 'IA', eu: 'Sobre mim', curriculo: 'Currículo', contato: 'Contato', voltar: 'Voltar', fechar: 'Fechar', jogos: 'Jogos', escolha: 'O que vai ser?', outroJogo: 'Outro jogo',
+    carregando: 'Acendendo as luzes', portfolio: 'Portfólio', ia: 'IA', eu: 'Sobre mim', curriculo: 'Currículo', contato: 'Contato', voltar: 'Voltar', fechar: 'Fechar', jogos: 'Jogos', outroJogo: 'Início',
     rapido: 'Versão rápida', led: 'Cor do LED', luz: 'Luminária', som: 'Música', ligaSom: 'Ligar a música', tiraSom: 'Silenciar a música', idioma: 'English',
     sem3d: 'Seu navegador não abriu a cena 3D, então aqui está o portfólio direto.',
     rotulos: { eu: 'Sobre mim', pc: 'Portfólio', notebook: 'Contato', quadro_curriculo: 'Currículo', tv: 'Jogos', porco: 'GranInhA', ovelha: 'Bereanos', robo: 'Como uso IA', gato: 'Gato', lampada: 'Luminária', som: 'Música', quadro_cruz: 'Jesus is King', quadro_rede: 'Redes neurais', quadro_agentes: 'Agentes', quadro_prompt: 'Da ideia ao deploy', quadro_estante: 'Estante geek' },
@@ -23,7 +24,7 @@ export const UI = {
   en: {
     cargo: 'Software Engineering Intern at B3',
     dica: 'Drag to look around. Click the objects.', dicaToque: 'Drag to look around. Tap the objects.',
-    carregando: 'Turning on the lights', portfolio: 'Portfolio', ia: 'AI', eu: 'About me', curriculo: 'Resume', contato: 'Contact', voltar: 'Back', fechar: 'Close', jogos: 'Games', escolha: 'What will it be?', outroJogo: 'Other game',
+    carregando: 'Turning on the lights', portfolio: 'Portfolio', ia: 'AI', eu: 'About me', curriculo: 'Resume', contato: 'Contact', voltar: 'Back', fechar: 'Close', jogos: 'Games', outroJogo: 'Home',
     rapido: 'Quick version', led: 'LED color', luz: 'Lamp', som: 'Music', ligaSom: 'Turn music on', tiraSom: 'Mute music', idioma: 'Português',
     sem3d: "Your browser couldn't open the 3D scene, so here is the portfolio itself.",
     rotulos: { eu: 'About me', pc: 'Portfolio', notebook: 'Contact', quadro_curriculo: 'Resume', tv: 'Games', porco: 'GranInhA', ovelha: 'Bereanos', robo: 'How I use AI', gato: 'Cat', lampada: 'Lamp', som: 'Music', quadro_cruz: 'Jesus is King', quadro_rede: 'Neural networks', quadro_agentes: 'Agents', quadro_prompt: 'From idea to deploy', quadro_estante: 'Geek shelf' },
@@ -40,7 +41,7 @@ export const PORTFOLIO = {
       titulo: 'Da ideia ao deploy.',
       texto: [
         'Sou o Luis Felipe, estagiário em Engenharia de Software na B3, a bolsa do Brasil. Trabalho na área do Banco B3 e acompanho a demanda inteira, do pedido ao deploy em produção, com .NET, C#, Angular e SQL.',
-        'Fora do trabalho, crio produtos meus. Um app de leitura bíblica que está no ar, um app de finanças que entende português coloquial e um jogo feito do zero.',
+        'Fora do trabalho, crio produtos meus. Um app de leitura bíblica e um de finanças, os dois no ar, um xadrez 3D com motor em C# e um jogo de sobrevivência.',
       ],
       fatos: [['Hoje', 'Engenharia de Software, B3'], ['Formação', 'Análise e Desenvolvimento de Sistemas, UniFECAF, até jun. 2027'], ['Onde', 'Embu das Artes, SP'], ['Foco', 'IA e agentes autônomos']],
     },
@@ -68,7 +69,7 @@ export const PORTFOLIO = {
       titulo: 'From idea to deploy.',
       texto: [
         "I'm Luis Felipe, a Software Engineering intern at B3, the Brazilian stock exchange. I work in the Banco B3 area and follow each request from the first conversation to production, using .NET, C#, Angular and SQL.",
-        'Outside work I build my own products. A Bible reading app that is live, a finance app that understands casual Portuguese, and a game made from scratch.',
+        'Outside work I build my own products. A Bible reading app and a finance app, both live, a 3D chess game with a C# engine, and a survival game.',
       ],
       fatos: [['Now', 'Software Engineering, B3'], ['Degree', 'Systems Analysis and Development, UniFECAF, until Jun 2027'], ['Based in', 'Embu das Artes, São Paulo, Brazil'], ['Focus', 'AI and autonomous agents']],
     },
@@ -121,11 +122,11 @@ export const PROJETOS = [
     },
   },
   {
-    id: 'graninha', nome: 'GranInhA', painel: 'graninha', codigo: repo('GranInhA'),
+    id: 'graninha', nome: 'GranInhA', painel: 'graninha', codigo: repo('GranInhA'), link: LINKS.graninha,
     fotos: ['assets/graninha-inicio.webp'], tec: ['React', 'Vite', 'Tailwind CSS', 'Firebase', 'PWA'],
     pt: {
       resumo: 'Organização financeira por conversa. Você escreve “gastei 30 no mercado” e o app entende, confirma e registra.',
-      status: 'Código no GitHub',
+      status: 'No ar',
       pontos: [
         ['Entende português sem IA paga', 'O interpretador foi escrito do zero e aceita erro de digitação usando distância de Levenshtein.'],
         ['Acha a conta certa', 'A busca tem quatro etapas: nome exato, trecho, palavra e aproximação.'],
@@ -135,7 +136,7 @@ export const PROJETOS = [
     },
     en: {
       resumo: 'Personal finance by chat. You type “gastei 30 no mercado” (I spent 30 on groceries) and the app understands, confirms and records it.',
-      status: 'Code on GitHub',
+      status: 'Live',
       pontos: [
         ['Understands Portuguese with no paid AI', 'The parser was written from scratch and tolerates typos using Levenshtein distance.'],
         ['Finds the right account', 'The lookup has four stages: exact name, substring, word and fuzzy match.'],
@@ -252,6 +253,11 @@ export const CHAT = {
   },
 };
 
+// a home do videogame da TV
+export const CONSOLE = {
+  pt: { conta: '2 jogos', jogar: 'Jogar', dica: 'Setas escolhem, Enter joga, Esc sai. Um controle também funciona.' },
+  en: { conta: '2 games', jogar: 'Play', dica: 'Arrows to pick, Enter to play, Esc to leave. A controller works too.' },
+};
 export const JOGO = {
   pt: { jogar: 'Jogar', sobre: 'Sobre o jogo', onda: 'Onda', fim: 'Fim de jogo', chegou: n => `Você chegou na onda ${n}`, denovo: 'Jogar de novo', pausa: 'Pausado', continuar: 'Continuar', recorde: 'Recorde: onda', teclas: 'WASD move, clique atira, E usa a energia, Esc pausa', toque: 'Arraste à esquerda para andar. Segure à direita para atirar.', gira: 'Deite o celular para ver maior', energia: 'Energia', chefe: 'Chefe' },
   en: { jogar: 'Play', sobre: 'About the game', onda: 'Wave', fim: 'Game over', chegou: n => `You reached wave ${n}`, denovo: 'Play again', pausa: 'Paused', continuar: 'Resume', recorde: 'Best: wave', teclas: 'WASD to move, click to shoot, E to use energy, Esc to pause', toque: 'Drag on the left to move. Hold on the right to shoot.', gira: 'Turn your phone sideways for a bigger view', energia: 'Energy', chefe: 'Boss' },

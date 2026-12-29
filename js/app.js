@@ -1,6 +1,7 @@
 import { UI, PORTFOLIO, PROJETOS, OUTROS, STACK, IA, EU, CHAT, JOGO, LINKS } from './conteudo.js';
 import { CV, PDF, htmlCurriculo, nomeHab } from './curriculo.js';
 import { som } from './som.js';
+import { htmlConsole, ligaConsole } from './console.js';
 import { criaCena, LEDS, MARCAS } from './cena.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -38,8 +39,8 @@ const PAINEIS = {
   sobremim: { tipo: 'lado', html() { const t = EU[lang]; return `<div class="cab"><span></span>${fechar()}</div><div class="rola"><div class="pilha"><h2 class="tit" id="painel-titulo">${t.titulo}</h2><p class="lead">${t.intro}</p></div><dl class="fatos">${t.fatos().map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><dl class="pontos">${t.itens.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl><div class="botoes"><button class="bt cheio" data-painel="jogos">${t.jogo}</button><button class="bt" data-painel="bereanos">${t.app}</button><button class="bt" data-painel="curriculo">${UI[lang].curriculo}</button></div></div>`; } },
   ia: { tipo: 'lado', html() { const t = IA[lang]; return `<div class="cab"><span></span>${fechar()}</div><div class="rola"><div class="pilha"><h2 class="tit" id="painel-titulo">${t.titulo}</h2><p class="lead">${t.intro}</p></div><ul class="ias">${t.itens.map(([a, b, c]) => `<li><h3>${a}<span>${b}</span></h3><p>${c}</p></li>`).join('')}</ul><div class="destaque"><h3 class="sub">${t.extraTitulo}</h3><p>${t.extra}</p><button class="bt" data-painel="graninha">${t.extraBotao}</button></div><p class="nota">${t.fim}</p></div>`; } },
   curriculo: { tipo: 'janela', html() { const u = CV[lang].ui; return `<div class="cvp"><div class="cvp-b"><div class="cvp-t"><strong>${u.titulo}</strong><a class="bt cheio" href="${PDF[lang]}" download ${fora}>${u.baixar}</a><a class="bt" href="${PDF[lang === 'pt' ? 'en' : 'pt']}" download ${fora}>${u.outro}</a>${fechar()}</div><div class="cvp-f" role="group" aria-label="${u.dica}"><button type="button" data-foco="-1" aria-pressed="true">${u.tudo}</button>${u.focos.map(([n], i) => `<button type="button" data-foco="${i}" aria-pressed="false">${nomeHab(n, lang)}</button>`).join('')}</div><p class="cvp-d" aria-live="polite">${u.dica}</p></div><div class="rola">${htmlCurriculo(lang, true)}</div></div>`; }, liga: p => ligaCurriculo(p) },
-  // A TV: escolhe entre os dois jogos. O xadrez mora no repositório xadrez-csharp e roda aqui dentro de um iframe.
-  jogos: { tipo: 'escolha', html() { const u = UI[lang]; return `<div class="cab"><h2 class="tit" id="painel-titulo">${u.escolha}</h2>${fechar()}</div><div class="cartuchos">${['xeque', 'bensgame'].map(id => PROJETOS.find(p => p.id === id)).map(p => `<button data-painel="${p.painel}"><img src="${p.fotos[0]}" alt=""><strong>${p.nome}</strong><span>${p[lang].resumo}</span></button>`).join('')}</div>`; } },
+  // A TV liga o videogame. O xadrez mora no repositório xadrez-csharp e roda aqui dentro de um iframe.
+  jogos: { tipo: 'console', html: () => htmlConsole(lang, fechar()), liga: p => ligaConsole(p, { lang, parado, abre: vaiPainel, fecha }) },
   xadrez: { tipo: 'janela xadrez', html() { const p = PROJETOS.find(q => q.id === 'xeque'), u = UI[lang]; return `<div class="cab"><h2 class="sub" id="painel-titulo">${p.nome}</h2><div class="acoes"><button class="bt" data-painel="jogos">${u.outroJogo}</button><a class="bt" href="${p.codigo}" ${fora}>${u.codigo}</a>${fechar()}</div></div><iframe src="${XEQUE}${lang === 'en' ? '?l=en' : ''}" title="${p.nome}" allow="autoplay; fullscreen"></iframe>`; }, liga(p) { const f = $('iframe', p), tocava = som.ligado; if (tocava) som.muda(false); /* o xadrez tem a própria trilha */ f.onload = () => { f.focus(); try { const w = f.contentWindow; w.addEventListener('keydown', e => { if (e.key === 'Escape' && !w.document.querySelector('.janela')) fecha(); }); } catch { /* fora do domínio, o Esc fica com o jogo */ } }; return () => { if (tocava) som.muda(true); }; } },
   jogo: { tipo: 'jogo', html() { const p = PROJETOS.find(q => q.id === 'bensgame'); return `<div class="cab"><h2 class="sub" id="painel-titulo">Ben's Game</h2><div class="acoes"><button class="bt" data-painel="jogos">${UI[lang].outroJogo}</button><a class="bt" href="${p.codigo}" ${fora}>${UI[lang].codigo}</a>${fechar()}</div></div><canvas tabindex="0" aria-label="Ben's Game"></canvas>`; }, liga(p) { let g, saiu = false; import('./jogo.js').then(({ Jogo }) => { if (saiu) return; const c = $('canvas', p); g = new Jogo(c, () => JOGO[lang], toque); window.__jogo = g; g.roda(); c.focus({ preventScroll: true }); }); return () => { saiu = true; g?.destroi(); }; } },
 };
@@ -51,9 +52,10 @@ function mostra(nome, objeto) {
   som.abaixa(true); const p = $('#painel'), d = PAINEIS[nome]; if (!aberto) volta = document.activeElement; aberto = { nome, objeto };
   p.hidden = false; $('#veu').hidden = d.tipo === 'lado'; pintaPainel(nome); p.style.animation = 'none'; void p.offsetWidth; p.style.animation = ''; $('#voltar').hidden = true;
   if (d.tipo === 'lado') { const lp = p.offsetWidth; if (lp < innerWidth * .9) cena?.desloca(lp / 2); else cena?.desloca(.6, innerHeight * .34); } else cena?.desloca(0);
-  cena?.ativo(d.tipo === 'lado'); if (nome !== 'jogo' && nome !== 'xadrez') $('[data-fecha]', p)?.focus({ preventScroll: true }); if (nome !== 'portfolio') endereco(nome); document.body.classList.add('foco');
+  cena?.ativo(d.tipo === 'lado'); if (!['jogo', 'xadrez', 'jogos'].includes(nome)) $('[data-fecha]', p)?.focus({ preventScroll: true }); if (nome !== 'portfolio') endereco(nome); document.body.classList.add('foco');
 }
 const OBJ = { eu: ['sobremim'], pc: ['portfolio', 'sobre'], notebook: ['portfolio', 'contato'], tv: ['jogos'], porco: ['graninha'], ovelha: ['bereanos'], robo: ['ia'], quadro_curriculo: ['curriculo'] }, DE = { sobremim: 'eu', curriculo: 'quadro_curriculo', portfolio: 'pc', jogos: 'tv', xadrez: 'tv', jogo: 'tv', graninha: 'porco', bereanos: 'ovelha', ia: 'robo' };
+const vaiPainel = n => { if (PAINEIS[n].tipo === 'lado') cena?.vaiPara(DE[n]); mostra(n, DE[n]); };
 let vez = 0;
 async function abre(id) {
   if (!id || aberto) return; cena?.destaca(null);
@@ -125,7 +127,7 @@ $$('[data-abre]').forEach(b => { b.onclick = () => cena ? abre(b.dataset.abre) :
 $('#painel').addEventListener('click', async e => {
   const b = e.target.closest('[data-fecha],[data-vai],[data-painel],[data-copia]'); if (!b) return;
   if ('fecha' in b.dataset) fecha(); else if (b.dataset.vai) vaiSecao($('#painel'), b.dataset.vai);
-  else if (b.dataset.painel) { const n = b.dataset.painel; if (PAINEIS[n].tipo === 'lado') cena?.vaiPara(DE[n]); mostra(n, DE[n]); }
+  else if (b.dataset.painel) vaiPainel(b.dataset.painel);
   else { try { await navigator.clipboard.writeText(LINKS.email); b.textContent = UI[lang].copiado; } catch { b.textContent = LINKS.email; } }
 });
 addEventListener('keydown', e => {
