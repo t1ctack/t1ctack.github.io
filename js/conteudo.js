@@ -13,7 +13,7 @@ export const UI = {
   pt: {
     cargo: 'Estagiário em Engenharia de Software na B3',
     dica: 'Arraste para girar. Clique nos objetos.', dicaToque: 'Arraste para girar. Toque nos objetos.',
-    carregando: 'Acendendo as luzes', portfolio: 'Portfólio', ia: 'IA', eu: 'Sobre mim', curriculo: 'Currículo', contato: 'Contato', voltar: 'Voltar', fechar: 'Fechar', jogos: 'Jogos', outroJogo: 'Início',
+    carregando: 'Acendendo as luzes', portfolio: 'Portfólio', ia: 'IA', eu: 'Sobre mim', curriculo: 'Currículo', contato: 'Contato', voltar: 'Voltar', fechar: 'Fechar', jogos: 'Jogos', outroJogo: 'Início', abreXadrez: 'Abrir o Xeque Brutal', xadrezFora: 'Nesta prévia, o jogo abre em outra aba. No site ele roda aqui dentro.',
     rapido: 'Versão rápida', led: 'Cor do LED', luz: 'Luminária', som: 'Música', ligaSom: 'Ligar a música', tiraSom: 'Silenciar a música', idioma: 'English',
     sem3d: 'Seu navegador não abriu a cena 3D, então aqui está o portfólio direto.',
     rotulos: { eu: 'Sobre mim', pc: 'Portfólio', notebook: 'Contato', quadro_curriculo: 'Currículo', tv: 'Jogos', porco: 'GranInhA', ovelha: 'Bereanos', robo: 'Como uso IA', gato: 'Gato', lampada: 'Luminária', som: 'Música', quadro_cruz: 'Jesus is King', quadro_rede: 'Redes neurais', quadro_agentes: 'Agentes', quadro_prompt: 'Da ideia ao deploy', quadro_estante: 'Estante geek' },
@@ -24,7 +24,7 @@ export const UI = {
   en: {
     cargo: 'Software Engineering Intern at B3',
     dica: 'Drag to look around. Click the objects.', dicaToque: 'Drag to look around. Tap the objects.',
-    carregando: 'Turning on the lights', portfolio: 'Portfolio', ia: 'AI', eu: 'About me', curriculo: 'Resume', contato: 'Contact', voltar: 'Back', fechar: 'Close', jogos: 'Games', outroJogo: 'Home',
+    carregando: 'Turning on the lights', portfolio: 'Portfolio', ia: 'AI', eu: 'About me', curriculo: 'Resume', contato: 'Contact', voltar: 'Back', fechar: 'Close', jogos: 'Games', outroJogo: 'Home', abreXadrez: 'Open Xeque Brutal', xadrezFora: 'In this preview the game opens in a new tab. On the website it runs right here.',
     rapido: 'Quick version', led: 'LED color', luz: 'Lamp', som: 'Music', ligaSom: 'Turn music on', tiraSom: 'Mute music', idioma: 'Português',
     sem3d: "Your browser couldn't open the 3D scene, so here is the portfolio itself.",
     rotulos: { eu: 'About me', pc: 'Portfolio', notebook: 'Contact', quadro_curriculo: 'Resume', tv: 'Games', porco: 'GranInhA', ovelha: 'Bereanos', robo: 'How I use AI', gato: 'Cat', lampada: 'Lamp', som: 'Music', quadro_cruz: 'Jesus is King', quadro_rede: 'Neural networks', quadro_agentes: 'Agents', quadro_prompt: 'From idea to deploy', quadro_estante: 'Geek shelf' },
