@@ -21,7 +21,7 @@ export function ligaConsole(p, { lang, parado, abre, fecha }) {
   const t = CONSOLE[lang], $ = s => p.querySelector(s), $$ = s => [...p.querySelectorAll(s)], fichas = $$('.ficha'); let saindo = false, soMostra = false;
   const infoHtml = q => `<p class="cs-tipo">${q[lang].status}</p><h3>${q.nome}</h3><p class="cs-resumo">${q[lang].resumo}</p><p class="cs-tec">${q.tec.join(', ')}</p><div class="botoes"><button type="button" class="bt cheio" data-lanca>${t.jogar}</button><a class="bt" href="${q.codigo || q.link}" ${fora}>${q.codigo ? UI[lang].codigo : UI[lang].site}</a></div>`;
   const escolhe = (i, forca) => {
-    if (i === atual && !forca) return; atual = i;
+    if (saindo || (i === atual && !forca)) return; atual = i;
     fichas.forEach((f, j) => f.classList.toggle('sel', j === i)); $$('.cs-fundo > div').forEach((d, j) => d.classList.toggle('sel', j === i));
     const s = $('.cs-info'); s.innerHTML = infoHtml(itens[i]); if (!parado) { s.classList.remove('entra'); void s.offsetWidth; s.classList.add('entra'); }
     const l = $('.cs-fichas'), f = fichas[i]; if (l.scrollWidth > l.clientWidth) l.scrollTo({ left: f.offsetLeft - l.offsetLeft - 20, behavior: parado || forca ? 'auto' : 'smooth' });
