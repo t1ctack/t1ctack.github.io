@@ -19,7 +19,7 @@ export function htmlConsole(lang, botoes) {
 
 export function ligaConsole(p, { lang, parado, abre, fecha }) {
   const t = CONSOLE[lang], $ = s => p.querySelector(s), $$ = s => [...p.querySelectorAll(s)], fichas = $$('.ficha'); let saindo = false, soMostra = false;
-  const infoHtml = q => `<p class="cs-tipo">${q[lang].status}</p><h3>${q.nome}</h3><p class="cs-resumo">${q[lang].resumo}</p><p class="cs-tec">${q.tec.join(', ')}</p><div class="botoes"><button type="button" class="bt cheio" data-lanca>${t.jogar}</button><a class="bt" href="${q.codigo || q.link}" ${fora}>${q.codigo ? UI[lang].codigo : UI[lang].site}</a></div>`;
+  const infoHtml = q => `<p class="cs-tipo">${q[lang].status}</p><h3>${q.nome}</h3><p class="cs-resumo">${q[lang].resumo}</p><p class="cs-tec">${q.tec.join(', ')}</p><div class="botoes"><button type="button" class="bt cheio" data-lanca>${t.jogar}</button>${q.link ? `<a class="bt" href="${q.link}" ${fora}>${UI[lang].site}</a>` : ''}<a class="bt" href="${q.codigo}" ${fora}>${UI[lang].codigo}</a></div>`;
   const escolhe = (i, forca) => {
     if (saindo || (i === atual && !forca)) return; atual = i;
     fichas.forEach((f, j) => f.classList.toggle('sel', j === i)); $$('.cs-fundo > div').forEach((d, j) => d.classList.toggle('sel', j === i));

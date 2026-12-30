@@ -95,8 +95,7 @@ export const PORTFOLIO = {
 
 export const PROJETOS = [
   {
-    // O repositório ainda é privado: quando ficar público, acrescente codigo: repo('rush-bug').
-    id: 'rushbug', nome: 'Rush Bug', painel: 'rushbug', link: 'https://rushbug-game.web.app/',
+    id: 'rushbug', nome: 'Rush Bug', painel: 'rushbug', codigo: repo('rush-bug'), link: 'https://rushbug-game.web.app/',
     fotos: ['assets/rush-bug.webp'], tec: ['TypeScript', 'three.js', 'Blender', 'Firebase', 'GitHub Actions', 'PWA'],
     pt: { resumo: 'Corrida 3D com tiro, chefe e ranking, em uma cidade que se desfaz atrás de você. Vira app no celular.', status: 'Jogável aqui' },
     en: { resumo: '3D runner with shooting, a boss and a leaderboard, in a city falling apart behind you. In Portuguese.', status: 'Playable here' },
