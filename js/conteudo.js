@@ -13,7 +13,7 @@ export const UI = {
   pt: {
     cargo: 'Estagiário em Engenharia de Software na B3',
     dica: 'Arraste para girar. Clique nos objetos.', dicaToque: 'Arraste para girar. Toque nos objetos.',
-    carregando: 'Acendendo as luzes', portfolio: 'Portfólio', ia: 'IA', eu: 'Sobre mim', curriculo: 'Currículo', contato: 'Contato', voltar: 'Voltar', fechar: 'Fechar', jogos: 'Jogos', outroJogo: 'Início', abreXadrez: 'Abrir o Xeque Brutal', xadrezFora: 'Nesta prévia, o jogo abre em outra aba. No site ele roda aqui dentro.',
+    carregando: 'Acendendo as luzes', portfolio: 'Portfólio', ia: 'IA', eu: 'Sobre mim', curriculo: 'Currículo', contato: 'Contato', voltar: 'Voltar', fechar: 'Fechar', jogos: 'Jogos', outroJogo: 'Início', abreXadrez: 'Abrir o Xeque Brutal', xadrezFora: 'Nesta prévia, o jogo abre em outra aba. No site ele roda aqui dentro.', site: 'Abrir em outra aba',
     rapido: 'Versão rápida', led: 'Cor do LED', luz: 'Luminária', som: 'Música', ligaSom: 'Ligar a música', tiraSom: 'Silenciar a música', idioma: 'English',
     sem3d: 'Seu navegador não abriu a cena 3D, então aqui está o portfólio direto.',
     rotulos: { eu: 'Sobre mim', pc: 'Portfólio', notebook: 'Contato', quadro_curriculo: 'Currículo', tv: 'Jogos', porco: 'GranInhA', ovelha: 'Bereanos', robo: 'Como uso IA', gato: 'Gato', lampada: 'Luminária', som: 'Música', quadro_cruz: 'Jesus is King', quadro_rede: 'Redes neurais', quadro_agentes: 'Agentes', quadro_prompt: 'Da ideia ao deploy', quadro_estante: 'Estante geek' },
@@ -24,7 +24,7 @@ export const UI = {
   en: {
     cargo: 'Software Engineering Intern at B3',
     dica: 'Drag to look around. Click the objects.', dicaToque: 'Drag to look around. Tap the objects.',
-    carregando: 'Turning on the lights', portfolio: 'Portfolio', ia: 'AI', eu: 'About me', curriculo: 'Resume', contato: 'Contact', voltar: 'Back', fechar: 'Close', jogos: 'Games', outroJogo: 'Home', abreXadrez: 'Open Xeque Brutal', xadrezFora: 'In this preview the game opens in a new tab. On the website it runs right here.',
+    carregando: 'Turning on the lights', portfolio: 'Portfolio', ia: 'AI', eu: 'About me', curriculo: 'Resume', contato: 'Contact', voltar: 'Back', fechar: 'Close', jogos: 'Games', outroJogo: 'Home', abreXadrez: 'Open Xeque Brutal', xadrezFora: 'In this preview the game opens in a new tab. On the website it runs right here.', site: 'Open in a new tab',
     rapido: 'Quick version', led: 'LED color', luz: 'Lamp', som: 'Music', ligaSom: 'Turn music on', tiraSom: 'Mute music', idioma: 'Português',
     sem3d: "Your browser couldn't open the 3D scene, so here is the portfolio itself.",
     rotulos: { eu: 'About me', pc: 'Portfolio', notebook: 'Contact', quadro_curriculo: 'Resume', tv: 'Games', porco: 'GranInhA', ovelha: 'Bereanos', robo: 'How I use AI', gato: 'Cat', lampada: 'Lamp', som: 'Music', quadro_cruz: 'Jesus is King', quadro_rede: 'Neural networks', quadro_agentes: 'Agents', quadro_prompt: 'From idea to deploy', quadro_estante: 'Geek shelf' },
@@ -41,7 +41,7 @@ export const PORTFOLIO = {
       titulo: 'Da ideia ao deploy.',
       texto: [
         'Sou o Luis Felipe, estagiário em Engenharia de Software na B3, a bolsa do Brasil. Trabalho na área do Banco B3 e acompanho a demanda inteira, do pedido ao deploy em produção, com .NET, C#, Angular e SQL.',
-        'Fora do trabalho, crio produtos meus. Um app de leitura bíblica e um de finanças, os dois no ar, um xadrez 3D com motor em C# e um jogo de sobrevivência.',
+        'Fora do trabalho, crio produtos meus. Um app de leitura bíblica e um de finanças, os dois no ar, um xadrez 3D com motor em C# e o Rush Bug, uma corrida 3D com contas e ranking.',
       ],
       fatos: [['Hoje', 'Engenharia de Software, B3'], ['Formação', 'Análise e Desenvolvimento de Sistemas, UniFECAF, até jun. 2027'], ['Onde', 'Embu das Artes, SP'], ['Foco', 'IA e agentes autônomos']],
     },
@@ -94,6 +94,13 @@ export const PORTFOLIO = {
 };
 
 export const PROJETOS = [
+  {
+    // O repositório ainda é privado: quando ficar público, acrescente codigo: repo('rush-bug').
+    id: 'rushbug', nome: 'Rush Bug', painel: 'rushbug', link: 'https://rushbug-game.web.app/',
+    fotos: ['assets/rush-bug.webp'], tec: ['TypeScript', 'three.js', 'Blender', 'Firebase', 'GitHub Actions', 'PWA'],
+    pt: { resumo: 'Corrida 3D com tiro, chefe e ranking, em uma cidade que se desfaz atrás de você. Vira app no celular.', status: 'Jogável aqui' },
+    en: { resumo: '3D runner with shooting, a boss and a leaderboard, in a city falling apart behind you. In Portuguese.', status: 'Playable here' },
+  },
   {
     id: 'bereanos', nome: 'Bereanos', painel: 'bereanos', codigo: repo('bereanos'), link: LINKS.bereanos,
     fotos: ['assets/bereanos-trilha.webp', 'assets/bereanos-hoje.webp', 'assets/bereanos-biblia.webp'], retrato: true,
@@ -185,9 +192,9 @@ export const OUTROS = [
 ];
 
 export const STACK = [
-  { pt: 'Linguagens', en: 'Languages', itens: [['C#', 'B3, Xeque Brutal'], ['SQL', 'B3, Xeque Brutal, UniFECAF Flix'], ['TypeScript', 'Xeque Brutal'], ['JavaScript', 'B3, Bereanos, GranInhA'], ['Python', 'Gerenciador de Tarefas'], ['Java', 'Sistema Automotivo'], ['Rust', 'MegaStore Search'], ['GML', "Ben's Game"]] },
-  { pt: 'Web e APIs', en: 'Web and APIs', itens: [['.NET', 'B3, Xeque Brutal'], ['Angular', 'B3, Xeque Brutal'], ['WebAssembly', 'Xeque Brutal'], ['React e Tailwind', 'GranInhA'], ['Node.js e Express', 'UniFECAF Flix'], ['Flask', 'Gerenciador de Tarefas'], ['Spring Boot', 'Sistema Automotivo'], ['PWA', 'Bereanos, GranInhA']] },
-  { pt: 'Dados e nuvem', en: 'Data and cloud', itens: [['MySQL', 'UniFECAF Flix'], ['PostgreSQL', 'Xeque Brutal'], ['Firestore', 'Bereanos, GranInhA'], ['Firebase Hosting', 'Bereanos'], ['GitHub Actions', 'Bereanos, Xeque Brutal, Tarefas']] },
+  { pt: 'Linguagens', en: 'Languages', itens: [['C#', 'B3, Xeque Brutal'], ['SQL', 'B3, Xeque Brutal, UniFECAF Flix'], ['TypeScript', 'Xeque Brutal, Rush Bug'], ['JavaScript', 'B3, Bereanos, GranInhA'], ['Python', 'Gerenciador de Tarefas, Rush Bug'], ['Java', 'Sistema Automotivo'], ['Rust', 'MegaStore Search'], ['GML', "Ben's Game"]] },
+  { pt: 'Web e APIs', en: 'Web and APIs', itens: [['.NET', 'B3, Xeque Brutal'], ['Angular', 'B3, Xeque Brutal'], ['WebAssembly', 'Xeque Brutal'], ['three.js', { pt: 'Rush Bug, este site', en: 'Rush Bug, this website' }], ['React e Tailwind', 'GranInhA'], ['Node.js e Express', 'UniFECAF Flix'], ['Flask', 'Gerenciador de Tarefas'], ['Spring Boot', 'Sistema Automotivo'], ['PWA', 'Bereanos, GranInhA, Rush Bug']] },
+  { pt: 'Dados e nuvem', en: 'Data and cloud', itens: [['MySQL', 'UniFECAF Flix'], ['PostgreSQL', 'Xeque Brutal'], ['Firestore', 'Bereanos, GranInhA, Rush Bug'], ['Firebase Hosting', 'Bereanos, Rush Bug'], ['GitHub Actions', 'Bereanos, Xeque Brutal, Rush Bug, Tarefas']] },
   { pt: 'IA no dia a dia', en: 'Everyday AI', itens: [['Cursor', { pt: 'no trabalho', en: 'at work' }], ['GitHub Copilot', { pt: 'código', en: 'code' }], ['Claude', { pt: 'projetos pessoais', en: 'personal projects' }], ['ChatGPT', { pt: 'dúvidas e imagens', en: 'questions and images' }]] },
 ];
 
@@ -255,8 +262,8 @@ export const CHAT = {
 
 // a home do videogame da TV
 export const CONSOLE = {
-  pt: { conta: '2 jogos', jogar: 'Jogar', dica: 'Setas escolhem, Enter joga, Esc sai. Um controle também funciona.' },
-  en: { conta: '2 games', jogar: 'Play', dica: 'Arrows to pick, Enter to play, Esc to leave. A controller works too.' },
+  pt: { conta: '3 jogos', jogar: 'Jogar', dica: 'Setas escolhem, Enter joga, Esc sai. Um controle também funciona.' },
+  en: { conta: '3 games', jogar: 'Play', dica: 'Arrows to pick, Enter to play, Esc to leave. A controller works too.' },
 };
 export const JOGO = {
   pt: { jogar: 'Jogar', sobre: 'Sobre o jogo', onda: 'Onda', fim: 'Fim de jogo', chegou: n => `Você chegou na onda ${n}`, denovo: 'Jogar de novo', pausa: 'Pausado', continuar: 'Continuar', recorde: 'Recorde: onda', teclas: 'WASD move, clique atira, E usa a energia, Esc pausa', toque: 'Arraste à esquerda para andar. Segure à direita para atirar.', gira: 'Deite o celular para ver maior', energia: 'Energia', chefe: 'Chefe' },

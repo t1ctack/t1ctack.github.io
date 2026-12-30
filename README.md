@@ -37,6 +37,7 @@ O GitHub Pages publica sozinho o que está na `main`: envie um commit e, em um o
 | `curriculo.html` | Currículo em página simples (`?l=en` para inglês) |
 | `js/som.js` | Trilha ambiente: liga, silencia e abaixa quando um painel abre |
 | `js/telas.js` | O que aparece nos monitores, no notebook e na TV |
+| `js/console.js` | Videogame da TV, com o Rush Bug, o Xeque Brutal e o Ben's Game |
 | `js/jogo.js` | Ben's Game adaptado do projeto original em GameMaker |
 | `js/graninha-parser.js` | Interpretador de frases do GranInhA, sem alterações na lógica |
 | `ferramentas/` | Scripts do Blender que modelam o loft e calculam a luz |
@@ -46,7 +47,7 @@ O navegador só soma os grupos, por isso a cena é leve e dá para trocar a cor 
 
 ## Links diretos
 
-`#portfolio`, `#experiencia`, `#projetos`, `#stack`, `#contato`, `#curriculo`, `#bereanos`, `#graninha`, `#ia` e `#jogo`.
+`#portfolio`, `#experiencia`, `#projetos`, `#stack`, `#contato`, `#curriculo`, `#bereanos`, `#graninha`, `#ia`, `#jogos`, `#rushbug`, `#xadrez` e `#jogo`.
 
 ## Créditos
 
