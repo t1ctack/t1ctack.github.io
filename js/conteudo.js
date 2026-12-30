@@ -69,7 +69,7 @@ export const PORTFOLIO = {
       titulo: 'From idea to deploy.',
       texto: [
         "I'm Luis Felipe, a Software Engineering intern at B3, the Brazilian stock exchange. I work in the Banco B3 area and follow each request from the first conversation to production, using .NET, C#, Angular and SQL.",
-        'Outside work I build my own products. A Bible reading app and a finance app, both live, a 3D chess game with a C# engine, and a survival game.',
+        'Outside work I build my own products. A Bible reading app and a finance app, both live, a 3D chess game with a C# engine, and Rush Bug, a 3D runner with accounts and a leaderboard.',
       ],
       fatos: [['Now', 'Software Engineering, B3'], ['Degree', 'Systems Analysis and Development, UniFECAF, until Jun 2027'], ['Based in', 'Embu das Artes, São Paulo, Brazil'], ['Focus', 'AI and autonomous agents']],
     },
